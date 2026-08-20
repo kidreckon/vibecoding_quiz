@@ -241,6 +241,46 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
 .empty{padding:26px 22px; color:var(--muted); font-size:14.5px}
 .foot{margin-top:26px; padding-top:16px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px; line-height:1.6}
 
+/* ---- matching questions ---- */
+.opts.match{border-top:1px solid var(--rule-2)}
+.mrow{
+  display:grid; grid-template-columns:26px 1fr; gap:6px 12px; align-items:start;
+  padding:14px 22px; border-bottom:1px solid var(--rule-2); border-left:3px solid transparent;
+}
+.mrow .mtext{font-size:15.5px; color:var(--ink-2); line-height:1.5}
+.mrow .msel{
+  grid-column:2; font-family:var(--sans); font-size:14px; padding:7px 9px;
+  border:1px solid var(--rule); border-radius:2px; background:var(--surface);
+  color:var(--ink); max-width:100%; margin-top:2px;
+}
+.mrow .msel:hover{border-color:var(--accent)}
+.graded .mrow .msel{pointer-events:none; opacity:.85}
+.mrow.is-hit{background:var(--ok-soft); border-left-color:var(--ok)}
+.mrow.is-wrong{background:var(--no-soft); border-left-color:var(--no)}
+.mrow .mmark{
+  grid-column:2; font-family:var(--mono); font-size:11px; letter-spacing:.06em;
+  text-transform:uppercase; font-weight:600; margin-top:4px;
+}
+.mrow.is-hit .mmark{color:var(--ok)} .mrow.is-wrong .mmark{color:var(--no)}
+.match-key{
+  padding:14px 22px 4px; border-bottom:1px solid var(--rule-2);
+  font-size:14px; color:var(--ink-2);
+}
+.match-key ol{margin:6px 0 0; padding-left:22px}
+.match-key li{padding:2px 0; line-height:1.45}
+.match-key .eyebrow{display:block; margin-bottom:2px}
+.pairs{font-family:var(--mono); font-size:13px}
+.objective{
+  padding:14px 22px 0; margin:0; font-size:13px; color:var(--muted);
+  line-height:1.5; max-width:70ch;
+}
+.objective b{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; display:block; margin-bottom:2px;
+}
+.test-blurb{font-size:13.5px; color:var(--muted); line-height:1.55; margin:12px 0 0; max-width:70ch}
+.qnum{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
+
 /* ---- history ---- */
 .resume-bar{
   display:flex; align-items:center; justify-content:space-between; gap:14px;
@@ -291,12 +331,12 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
   <header class="masthead">
     <div class="mast-row">
       <div>
-        <div class="eyebrow">Certification Practice &middot; Multiple Select</div>
+        <div class="eyebrow">Certification Practice &middot; Two Question Sets</div>
         <h1>NetSuite ERP Consultant Test Bank</h1>
       </div>
       <div class="eyebrow" id="bank-size"></div>
     </div>
-    <p>Every question is multiple select. Pick all the answers you think are right, check them, and the graded answer with an explanation appears immediately. Your running score is tallied as you go.</p>
+    <p>Answer, check, and the graded result with an explanation appears immediately. Choose between a practice bank written against the exam blueprint and NetSuite's own published sample test. Your running score is tallied as you go.</p>
   </header>
 
   <!-- ============ SETUP ============ -->
@@ -315,6 +355,13 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
     </div>
 
     <div class="setup-section">
+      <h3>Which test</h3>
+      <p class="hint">Two separate question sets, scored independently.</p>
+      <div class="chips" id="test-chips"></div>
+      <p class="test-blurb" id="test-blurb"></p>
+    </div>
+
+    <div class="setup-section" id="area-section">
       <h3>Subject areas</h3>
       <p class="hint">Exam blueprint domains. Deselect any you want to skip.</p>
       <div class="chips" id="domain-chips"></div>
@@ -324,7 +371,7 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
       </div>
     </div>
 
-    <div class="setup-section">
+    <div class="setup-section" id="count-section">
       <h3>Question count</h3>
       <p class="hint">Drawn at random from the areas you selected.</p>
       <div class="chips" id="count-chips"></div>
@@ -373,6 +420,7 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
         <span class="domain-tag" id="q-domain">Record to Report</span>
         <span class="select-n" id="q-selectn">Select 3</span>
       </div>
+      <p class="objective hidden" id="q-objective"></p>
       <h2 class="qtext" id="q-text"></h2>
       <ul class="opts" id="q-opts"></ul>
       <div class="verdict hidden" id="q-verdict">
@@ -438,7 +486,8 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
   </section>
 
   <p class="foot">
-    Practice questions written against the NetSuite ERP Consultant exam blueprint (Record to Report, Order to Cash, Design to Build, Procure to Pay, Analytics, Platform, Data Strategy, Data Security). These are study aids, not actual exam items &mdash; pair them with the official Study Guide and Sample Test.
+    <b>Practice bank</b> &mdash; 74 multiple-select questions written against the NetSuite ERP Consultant exam blueprint (Record to Report, Order to Cash, Design to Build, Procure to Pay, Analytics, Platform, Data Strategy, Data Security). Study aids, not actual exam items.<br>
+    <b>Official sample test</b> &mdash; all 52 questions and the answer key from NetSuite's published <em>ERP Consultant Sample Test (May 2021)</em>, reproduced in their original order. NetSuite's own note: none of these questions are on the actual exam, answering them all correctly does not guarantee a pass, and the number of questions per objective does not reflect the real exam's weighting.
   </p>
 </div>
 
@@ -753,6 +802,288 @@ e:"Segregation of duties is a design outcome, not a switch. It comes from role p
 o:["Token-based authentication uses an integration record plus tokens scoped to a specific user and role","An integration role should carry only the permissions the integration actually needs","Integrations should authenticate with a shared Administrator login","Access tokens can never be revoked once issued","Token-based authentication bypasses the role's restrictions"],a:[0,1],
 e:"TBA ties each token to an integration record, a user and a role, so activity is attributable and revocable, and the role's permissions and restrictions apply exactly as they would in the UI. A shared Administrator login defeats all of that."}
 ];
+/* ============================================================
+   Official NetSuite ERP Consultant Sample Test (May 2021).
+   Questions and answer key reproduced from the NetSuite-published
+   sample test PDF. NetSuite's own note: none of these questions are
+   on the actual exam, and the number of questions per objective does
+   not reflect the real exam's weighting.
+   ============================================================ */
+const SAMPLE = [
+{n:1,d:"O2C",obj:"Identify the Features and Preferences which need to be configured to support a customer specific requirement.",
+q:"Which three requirements can be addressed using standard NetSuite functionality in accounting preferences?",
+o:["Automatically Email Drop Ship Purchase Orders","Send Order Fulfilled Confirmation Emails.","Send Email Confirmation when Sales Order Updated.","Send Email Confirmation when Sales Order Canceled.","Automatically Email Sales Rep on Sales Order Approval."],a:[0,1,3],
+e:"Official answer: A, B, D. Emailing drop ship purchase orders, order-fulfilled confirmations and cancellation confirmations are all standard preferences. Emailing on sales order update, and emailing the sales rep on approval, are not standard preferences."},
+
+{n:2,d:"R2R",obj:"Identify the Best Practices of setting up the NetSuite Chart of Accounts.",
+q:"Which action is recommended for undesired accounts in preparing for go-live?",
+o:["Leave undesired accounts active to avoid disabling features.","Leave undesired accounts active in case transactions post to them.","Inactivate undesired accounts to remove them from searches and reports.","Inactivate undesired accounts to prevent transactions from posting to them."],a:[1],
+e:"Official answer: B. Inactivating an account does not stop NetSuite posting to it when it is a default account, so undesired accounts are left active in case transactions post to them. Note this pairs with the next question: amounts do post to inactive default accounts."},
+
+{n:3,d:"R2R",obj:"Identify the Best Practices of setting up the NetSuite Chart of Accounts.",
+q:"What is a benefit of viewing Chart of Accounts with Show Inactives Marked?",
+o:["Accounts can be sorted by subsidiary.","The Inline Editing option becomes available.","Amounts posted to inactive default accounts are visible.","Inactive and delete checkboxes can be used to disable features."],a:[2],
+e:"Official answer: C. Showing inactives keeps those accounts in the list, so balances that have posted to inactive default accounts remain visible rather than silently disappearing."},
+
+{n:4,d:"PLT",obj:"Identify how NetSuite Segments are handled in NetSuite, and when to use custom segments.",
+q:"Which three valid characteristics affect setting up and assigning NetSuite default segments (Department/Class/Location)?",
+o:["Locations are available for tracking inventory.","Segments can be used to restrict data access.","Segments can be defined in relation to each other.","Only Classes can be configured for Commissions.","Departments can be defined in a hierarchy for reporting purposes."],a:[0,1,4],
+e:"Official answer: A, B, E. Locations track inventory, segments can restrict data access, and departments support a reporting hierarchy. Segments cannot natively be defined in relation to one another, and Class is not the only segment usable for commissions."},
+
+{n:5,d:"PLT",obj:"Identify how NetSuite Segments are handled in NetSuite, and when to use custom segments.",
+q:"Which segment combinations require SuiteScript?",
+o:["Limit Account to a specific Classes","Limit Class to specific Departments","Limit Account to specific Subsidiaries","Limit Department to specific Subsidiaries"],a:[1],
+e:"Official answer: B. Restricting one segment by another segment is not available natively and requires SuiteScript. Restricting accounts or departments to subsidiaries is standard configuration."},
+
+{n:6,d:"R2R",obj:"Recognize NetSuite recommended Best Practices around period end close, including when Multi-Book is used.",
+q:"If Multi-Book Accounting is provisioned in a NetSuite OneWorld account, which task in the Period Close Checklist is NOT accounting book specific?",
+o:["Revalue Open Foreign Currency Balances","Calculate Consolidated Exchange Rates","Eliminate Intercompany Transactions","Review Custom GL Plug-ins Executions"],a:[3],
+e:"Official answer: D. Reviewing custom GL plug-in executions is not book specific. Currency revaluation, consolidated exchange rates and intercompany elimination all run per accounting book under Multi-Book."},
+
+{n:7,d:"R2R",obj:"Identify the constraints of features and functionality related to Journal Entries.",
+q:"What is the impact of enabling the “Void Transactions Using Reversing Journals” setting?",
+o:["It displays a VOID button on the transaction and voids the Journal Entry.","It displays a VOID button on the transaction and creates a Reversing Journal Entry.","It displays a CANCEL button on the transaction and allows a manual Journal Entry to be associated.","It displays a CANCEL button on the transaction and negates the GL impact, making the transaction non-posting."],a:[1],
+e:"Official answer: B. The preference adds a Void button that voids by generating a reversing journal entry, preserving the original transaction and the audit trail instead of erasing its GL impact."},
+
+{n:8,d:"R2R",obj:"Identify how exchange rates are used throughout NetSuite.",
+q:"What determines which consolidated exchange rate type is used on an account when General Rate Type is selected?",
+o:["Enable features","Default setting based on a report selected","Defined when setting up currency","Accounting preferences"],a:[1],
+e:"Official answer: B. With a General rate type on the account, the rate actually applied is driven by the report being run and its default rate type."},
+
+{n:9,d:"O2C",obj:"Identify how NetSuite taxes are configured.",
+q:"Which US tax preference on the Set Up Taxes page determines the appropriate Tax Group or Tax Code for a customer based on the Shipping Address?",
+o:["Default Tax Code","Enable Tax Lookup on Sales Transactions","Charge Out of District Sales Taxes","Tax Code Lists Include"],a:[1],
+e:"Official answer: B. Enable Tax Lookup on Sales Transactions makes NetSuite derive the tax group or code from the customer's shipping address."},
+
+{n:10,d:"O2C",obj:"Identify considerations when setting up related Entity records.",
+q:"Which functionality is included when the Consolidated Payments feature is enabled?",
+o:["The credit limit set on individual subcustomers records is enforced.","Consolidated Unbilled Orders are shown as a sublist on the customer record.","The A/R Aging report shows the un-consolidated balance for each subcustomer.","Only consolidated statements for the entire customer-subcustomer can be printed."],a:[2],
+e:"Official answer: C. Payments can be applied across the customer-subcustomer hierarchy, while A/R Aging still reports each subcustomer's own un-consolidated balance."},
+
+{n:11,d:"O2C",obj:"Given a requirement, determine the configuration/solution for an order process.",
+q:"A retail company is using the NetSuite Web Store to display and sell merchandise. However, several Matrix Items are not displaying on the Web Store. Which settings must be selected on the Item record for the Matrix Item to appear on the Web Store? (Choose TWO.)",
+o:["Display in Web Store must be checked for both the Parent Matrix and Child Matrix items.","Ensure an Item Option is selected on the Item record.","The Parent or Child Matrix record must have an Online/Base Price set.","Make sure the Item record has been assigned a required Site Category.","Ensure that the Web Store checkbox is Disabled."],a:[0,1],
+e:"Official answer: A, B. Both the parent and the child matrix items need Display in Web Store checked, and an item option must be selected so the matrix can render its variations."},
+
+{n:12,d:"O2C",obj:"Identify the implications of shipping setup and use.",
+q:"What are two considerations for shipping integration?",
+o:["Shipping Items track profitability per Sales Order.","Tracking numbers assigned on the Fulfillment flow backward to the Sales Order.","Both FedEx and UPS support use of negotiated rates when charging customers for shipping.","Shipping Items can be used by multiple subsidiaries if they have the same base currency."],a:[1,2],
+e:"Official answer: B, C. Tracking numbers entered on the item fulfillment flow back to the originating sales order, and both FedEx and UPS support negotiated rates."},
+
+{n:13,d:"O2C",obj:"Determine the considerations for setup and execution of the fulfillment process.",
+q:"Which statement is true regarding Fulfillment Requests?",
+o:["One Fulfillment Request can only generate one Item Fulfillment.","Fulfillment Requests can only have a Fulfillment Type of Ship.","A single Fulfillment Request can have multiple different Locations on the line level.","Fulfillment Requests are used when shipping from a store location."],a:[3],
+e:"Official answer: D. Fulfillment Requests belong to store/retail order management and are used when shipping from a store location."},
+
+{n:14,d:"O2C",obj:"Given a scenario, determine appropriate invoicing configuration and setup and when consolidated invoicing feature is appropriate.",
+q:"An employee reports eight hours of consulting services for three days to the same customer. Which two invoicing preferences options will produce an invoice with 24 hours of time at the billable rate?",
+o:["Group Time by Employee","Combine Time Items on Invoices","Bill Employee Costs To Customer","Combine Employee Time on Invoices"],a:[0,1],
+e:"Official answer: A, B. Group Time by Employee together with Combine Time Items on Invoices rolls the three eight-hour entries into a single 24-hour line at the billable rate."},
+
+{n:15,d:"R2R",obj:"Understand the different components of the ARM or Basic Rev Rec module and be able to set it up to adapt to the recognition method elected by the user.",
+q:"Which system accounts are automatically added when the Advanced Revenue Management feature is enabled in NetSuite? (Choose TWO.)",
+o:["Revenue Plans","Revenue Forecasts","Deferred Revenue Clearing","Deferred Receivable","Deferred Revenue"],a:[2,4],
+e:"Official answer: C, E. Enabling ARM creates the Deferred Revenue and Deferred Revenue Clearing system accounts."},
+
+{n:16,d:"O2C",obj:"Identify recommended practices for customer payment setup and processing.",
+q:"With credit card integration enabled, what happens when a standalone cash sale (no preceding sales order) is saved with a Credit Card payment type selected?",
+o:["Authorize a credit card only.","Charge/capture a credit card only.","Authorize and charge/capture a credit card."],a:[2],
+e:"Official answer: C. With no preceding sales order there is no earlier authorization to capture against, so the cash sale both authorizes and charges the card in one step."},
+
+{n:17,d:"O2C",obj:"Given a requirement, determine the configuration/solution for a customer return process.",
+q:"Which statement is true about the default impact of receiving a customer return?",
+o:["The returned item is added to available inventory.","The returned item is marked as an expense.","The returned item is added to a “Repair” location.","The returned item has no impact on inventory on hand count."],a:[0],
+e:"Official answer: A. By default the receipt of a customer return puts the item straight back into available inventory."},
+
+{n:18,d:"D2B",obj:"Select the appropriate Item Type for a given use case.",
+q:"A company is a big box retailer of kitchen appliances. Every kitchen appliance sold has a unique 13-digit alpha-numeric code that every consumer must reference when registering their product online for a factory warranty and when returning a defective appliance to the manufacturer. Which feature most fully meets this company's needs?",
+o:["Lot-numbered Inventory","SKU numbers","Serialized Inventory Items","Auto-Generated Numbers"],a:[2],
+e:"Official answer: C. A unique code per individual unit is precisely what serialized inventory tracks; lot numbers identify batches, not single units."},
+
+{n:19,d:"D2B",obj:"Given a scenario, determine appropriate inventory management options.",
+q:"Which two statements are true about Intercompany Inventory transactions?",
+o:["Drop ship and Special Order are both supported between subsidiaries.","Pick, Pack, Ship is an option for intercompany transfers, just as for fulfillments of sales to customers.","Inventory must be valued at the same cost in the new subsidiary as the cost in the originating subsidiary.","There is an “In Transit” option for inventory, during which time it is not counted as an asset for either subsidiary."],a:[0,1],
+e:"Official answer: A, B. Drop ship and special order work between subsidiaries, and Pick, Pack, Ship is available for intercompany transfers exactly as for customer fulfillments."},
+
+{n:20,d:"D2B",obj:"Identify the transactions and records related to building Assemblies.",
+q:"Which three actions are supported using assembly functionality?",
+o:["including service items as a component in the assembly","including components that are serialized or lot-numbered items","tracking replacement of one component with another similar component","tracking variation in the quantities of components from one batch of assemblies to the next"],a:[0,1,3],
+e:"Official answer: A, B, D. Assemblies can include service items and numbered components, and component quantities can vary between builds. Substituting one component for a similar one is not tracked by standard assembly functionality."},
+
+{n:21,d:"O2C",obj:"Identify options in pricing.",
+q:"What is the maximum number of Price Levels a user can set up?",
+o:["5","1000","99","No limit"],a:[1],
+e:"Official answer: B. NetSuite supports up to 1,000 price levels."},
+
+{n:22,d:"P2P",obj:"Recognize how various transactions affect item costing.",
+q:"A company wants to introduce tighter controls on their inventory costing by leveraging the “Landed Cost” feature. Which three statements are true about Landed Cost setup features?",
+o:["Multiple Landed Cost Categories can be applied to an Item Receipt.","Landed Cost can be allocated by Weight, Cost, Quantity, or manually overwritten.","Multiple Bills can be linked to the same Landed Cost Category on the Item Receipt.","Both the Inventory Item, and the Landed Cost Item must be marked Landed Cost = True.","A freight bill can be linked to multiple Item Receipts and allocated automatically between them."],a:[0,1,3],
+e:"Official answer: A, B, D. Several landed cost categories can be applied to one item receipt, allocation can be by weight, cost or quantity or overridden manually, and both the inventory item and the landed cost item must be flagged Landed Cost."},
+
+{n:23,d:"P2P",obj:"Given a requirement, determine the configuration/solution for a purchase and receiving process.",
+q:"A company's purchasing department creates purchase orders for everything they order and needs to enter the vendor bill prior to the goods being received. What needs to be configured in NetSuite?",
+o:["Nothing; this is default functionality.","Enable Bill in Advance of Receipt functionality.","Click Receive and Bill when the vendor invoice arrives.","Configure a workflow to allow the bill to be entered prior to receiving the goods."],a:[1],
+e:"Official answer: B. Billing ahead of receipt is not the default; the Bill in Advance of Receipt functionality has to be enabled."},
+
+{n:24,d:"P2P",obj:"Given a requirement, determine the configuration/solution for a Vendor Bill, Bill Payments.",
+q:"On the Bill Payment Processing page, there are active Company Bank Details missing in the Bank Account field. Which of the following statements is true?",
+o:["The Currency selected on the Company Bank Details is inactive.","The EFT Template selected on the Company Bank Details is inactive.","The GL Bank Account selected on the Company Bank Details is inactive.","The Marked By Default checkbox is not selected on the Company Bank Details."],a:[1],
+e:"Official answer: B. An inactive EFT template on the Company Bank Details record keeps that bank account from appearing in the Bank Account field."},
+
+{n:25,d:"P2P",obj:"Given a requirement, determine the configuration/solution for a vendor return process.",
+q:"Which statement is true about Vendor Credits?",
+o:["A credit can only be applied to one bill.","Vendor Credits can be unapplied before or after you delete a bill payment.","A credit can be applied to a Vendor without an open bill.","Select Auto Apply to apply a credit amount to the newest Vendor Bills that are due."],a:[1],
+e:"Official answer: B. Vendor credits can be unapplied either before or after a bill payment is deleted."},
+
+{n:26,d:"R2R",obj:"Recognize the elements in configuring the Fixed Assets Module.",
+q:"Which statement is true regarding the Fixed Asset Management setup option to “Restrict Ability to Reject Proposals”?",
+o:["If this option is checked, only users with the Fixed Asset Management Role can reject proposals.","If this option is not selected, all NetSuite users will have the ability to reject asset proposals.","If this option is checked, only NetSuite Administrators can reject proposals.","If this option is checked, only users with the \"Reject Proposal\" permission can reject proposals."],a:[2],
+e:"Official answer: C. With the restriction checked, rejecting asset proposals is limited to NetSuite administrators."},
+
+{n:27,d:"ANA",obj:"Given a scenario, select the appropriate Dashboard portlet content.",
+q:"Which dashboard portlet should you use to see month-over-month comparative balances?",
+o:["List Portlet","Report Snapshot","Shortcuts","KPI Scorecard"],a:[3],
+e:"Official answer: D. The KPI Scorecard is the portlet built for comparing measures across periods, such as month over month."},
+
+{n:28,d:"ANA",t:"match",obj:"Recognize which SQL expressions will yield desired search results. (CASE, DECODE, NULLIF, Date functions)",
+q:"Match the SQL code with its result.",
+left:["NULLIF","CASE","TO_CHAR","SUBSTR"],
+right:["Returns part of character string","To avoid divide by zero errors: if the denominator is zero, return NULL","Returns a specified result if a specified condition is met","Convert numeric or date data to text"],
+a:[1,2,3,0],
+e:"Official answer: NULLIF → 2, CASE → 3, TO_CHAR → 4, SUBSTR → 1. Matching questions carry no partial credit on the real exam — every pair must be correct."},
+
+{n:29,d:"ANA",obj:"Identify configuration options available when customizing email alerts for saved searches.",
+q:"Which statement correctly describes how to change the Sender for Email Alerts set up as part of a Saved Search?",
+o:["On Home, go to Set Preferences and change the From Email Address.","From Setup, go to Company, then Company Information. Change the Return Email Address.","On the Email subtab, go to the Customize Message sublist of the Saved Search. Change the email address in the From field.","The owner of the Saved Search is default sender. Make a copy of the Saved Search and then change the Sender."],a:[2],
+e:"Official answer: C. The sender is set on the saved search itself — Email subtab, Customize Message, From field."},
+
+{n:30,d:"ANA",obj:"Using Expression Builder, select the expression which would yield the desired results.",
+q:"When building a saved search where “Use Expressions” checkbox = True, which two are requirements in the setup?",
+o:["Available Filter in the Filter Region must not use the same field as the Criteria","Parentheses must balance","Audience must be set to Allow Audience to Edit","Parentheses must be used on every line"],a:[0,1],
+e:"Official answer: A, B. Parentheses must balance, and an available filter must not reuse a field already used in the criteria."},
+
+{n:31,d:"ANA",obj:"Recognize which record to use as the basis of a search to yield a desired result.",
+q:"An invoice search needs to return results that show the total amount and original quantities of items on a Sales Order. Which Join relationship in the Results Columns could retrieve the information?",
+o:["Fulfilling/Receiving Transaction Fields...","Billing Transaction Fields...","Applied to Transaction Fields...","Applying Transaction Fields...","Created From Fields..."],a:[2],
+e:"Official answer: C. The Applied To Transaction Fields join reaches from the invoice back to the sales order it was applied to, exposing the original amounts and quantities."},
+
+{n:32,d:"ANA",obj:"Identify the feature in saved searches to obtain the described results.",
+q:"A user is creating a Saved Search to identify how many customers are associated with each Sales Rep during a period. Using Summary Type, which criteria will yield the desired results?",
+o:["Sales Rep = Group; Customer = Sum; Period = Maximum","Sales Rep = Group; Customer = Count; Period = Group","Sales Rep = Sum; Customer = Group; Period = Minimum","Sales Rep = Sum; Customer = Count; Period = Average"],a:[1],
+e:"Official answer: B. Group by sales rep and by period, then Count the customer field to get the number of customers per rep per period."},
+
+{n:33,d:"ANA",obj:"Given a scenario, determine whether to use a custom search or a report.",
+q:"Which formula below would require a custom search formula because it is not supported by a custom report formula?",
+o:["Percent Difference of X ((x-y)/x)*100","Ratio x/y","Difference x-y","(x+y)/40"],a:[3],
+e:"Official answer: D. Report formulas cover difference, ratio and percent-difference patterns; an arbitrary expression such as (x+y)/40 needs a saved search formula."},
+
+{n:34,d:"ANA",obj:"Identify the advantages of various methods of publishing dashboards.",
+q:"What are two recommended practices when publishing dashboards?",
+o:["Label publishing roles to identify them.","Create one publishing role per dashboard.","Have one dashboard for the entire organization.","Create separate publishing roles for each center."],a:[0,3],
+e:"Official answer: A, D. Label publishing roles so they can be identified, and keep separate publishing roles per center."},
+
+{n:35,d:"PLT",obj:"Given a situation identify whether a SuiteScript or SuiteFlow is required to meet a customer requirement.",
+q:"A user wants to update all existing locations on a Sales Order line to a new value. Which action would complete the request?",
+o:["Create a Workflow and Set Field Value to a new value.","Update the Item record to the new value.","Create a Workflow Action Script.","Create a User Event Script.","Mass Update the locations on a Sales Order."],a:[2],
+e:"Official answer: C. Updating existing sales order line locations needs a Workflow Action Script — line-level updates of this kind are beyond a plain workflow Set Field Value or a mass update."},
+
+{n:36,d:"PLT",obj:"Identify components of the workflow in a diagram.",
+q:"Which two statements about the Workflow Execution Log are correct?",
+o:["The Workflow Execution Log displays Server and Client Triggers.","Workflow Execution Log details are purged after 60 days.","The Workflow Execution Log only displays executed actions and transitions.","The Workflow Execution Log does not display any logs if the overall execution of Workflow fails."],a:[1,2],
+e:"Official answer: B, C. Execution log details are purged after 60 days, and the log records only the actions and transitions that actually executed."},
+
+{n:37,d:"PLT",obj:"Recognize available SuiteFlow actions.",
+q:"A company uses a custom transaction body field to track information on sales orders. The field should populate with the supervisor of the current user. What is the simplest way to set the default value for this field?",
+o:["Utilize NetSuite's inline editing capabilities.","Create a workflow to set the field value using conditional criteria.","Create a custom user role and set the employee restriction field to \"none - default to own\".","Set a dynamic default of “Current User’s Supervisor” on the \"Validation & Defaulting\" tab when setting up the custom transaction body field."],a:[3],
+e:"Official answer: D. A dynamic default of Current User's Supervisor on the field itself is simpler than building a workflow for it."},
+
+{n:38,d:"PLT",obj:"Compare differences between custom form & field display options and use cases where appropriate.",
+q:"A Custom Sales Order form line field is being sourced from a \"to build\" Work Order. Which statements are true when creating the custom Transaction Line Field? (Choose TWO.)",
+o:["The field from which you are sourcing to and from must have the same field type.","The fields from which you are sourcing from comes from a sublist level.","The fields from which you are sourcing from comes from a header level.","The fields from which are sources to and from must be different field types.","Store Value for the field must be selected to use Transaction Line Sourcing."],a:[0,1],
+e:"Official answer: A, B. The source and target fields must share a field type, and transaction line sourcing draws from a sublist-level field."},
+
+{n:39,d:"PLT",t:"match",obj:"Identify various methods of restricting users to a particular custom form.",
+q:"Match the method for restricting a user onto a specific custom form with the implication of that method. Use each answer once.",
+left:["Hide or disable the custom form field","Clear the Enabled checkbox for all other custom forms under Customize Role > Forms","Use the Restricted checkbox under Customize Role > Forms","On the custom form, mark Preferred for the user’s role"],
+right:["Role could get access to other new custom forms","Other users, like Administrators, would not be able to switch out of this custom form","User still has access to other custom forms","This is the best method"],
+a:[1,2,3,0],
+e:"Official answer: A → 2, B → 3, C → 4, D → 1. Marking the form Preferred for the role is the recommended method."},
+
+{n:40,d:"PLT",obj:"Given a custom form layout requirement, determine which feature(s) should be used, including Advanced PDF.",
+q:"A company wants to remove their company name from the header of printed Sales Orders because the logo already includes the company name. What action should the Administrator perform?",
+o:["Under Printing & Fax Preferences, uncheck the Include Company Name on Printed Forms.","Under Home > Set Preferences, on the Transactions tab, uncheck Include Company Name on Printed Forms.","Customize the Sales Order transaction form and, on the Printing Fields tab, uncheck Print/Email for Company Name.","Enable the Advanced PDF feature, as this automatically removes the company name from printed forms."],a:[2],
+e:"Official answer: C. It is controlled per form: customize the sales order form and clear Print/Email for Company Name on the Printing Fields tab."},
+
+{n:41,d:"PLT",obj:"Given a situation identify when to use SuiteBundler.",
+q:"An independent software vendor is distributing a customization bundle to a customer. Which feature prevents the customer from changing objects in the bundle?",
+o:["Lock on Install","Hide Components","Encrypt Components","Disable Edit"],a:[0],
+e:"Official answer: A. Lock on Install stops the installing account from modifying the bundle's objects."},
+
+{n:42,d:"PLT",obj:"Identify custom field settings for displaying data from other records.",
+q:"A company has two types of customers, Wholesale and Retail. A custom field “Channel” is set up on the customer record and on transactions. The correct channel must always be selected on the order without scripting. Wholesale customers go through a manual entry and approval process; there are several thousand Retail customers with roughly 400 orders per day. What is the recommended way to implement this? (Choose TWO.)",
+o:["The Entity Field defaults to Wholesale and is changed to Retail manually.","The Transaction field sources the value from the entity.","The Transaction field is always set manually.","The Entity Field defaults to Retail and is changed to Wholesale manually."],a:[1,3],
+e:"Official answer: B, D. Default the entity field to the high-volume value (Retail) and change it by hand for the low-volume Wholesale customers, then source the transaction field from the entity."},
+
+{n:43,d:"PLT",obj:"Identify custom field settings for displaying data from other records.",
+q:"What is the impact of using the \"Filter Using\" setting when creating a custom Transaction Body field, beyond allowing the user to source data onto the transaction?",
+o:["This field specifies from which field the information is copied.","This field specifies the record type from which information is copied.","This field allows dynamic filtering of the list/record field using multiple attributes.","This field allows the dynamic filtering of the list/record field by a specific attribute."],a:[3],
+e:"Official answer: D. Filter Using dynamically filters the list/record field by one specific attribute."},
+
+{n:44,d:"PLT",obj:"Recognize NetSuite recommended practices for creation and use of custom fields.",
+q:"Which format of a custom field ID is recommended by NetSuite?",
+o:["custbody_[company identifier]_[field name]","custbody_[number]","custbody_[field name]","custbody_[date]_[number]"],a:[0],
+e:"Official answer: A. Including a company identifier namespaces the field and avoids collisions with other customizations and installed bundles."},
+
+{n:45,d:"PLT",obj:"Identify implications of changing field properties or values in a live environment.",
+q:"What is the impact of changing an Asset account on item records?",
+o:["The account will be changed on all transactions using that item.","Only open transactions will have the account changed.","If there are transactions with that item in closed periods, the account cannot be changed on the item record.","The account will be changed for transactions only in open periods; transactions in closed periods will not be changed."],a:[2],
+e:"Official answer: C. Where transactions using the item exist in closed periods, NetSuite blocks the asset account change on the item record."},
+
+{n:46,d:"DST",obj:"Determine the proper use of advanced options in CSV Import.",
+q:"Which Advanced Import Options setting will improve import speed and performance?",
+o:["Multi-Threading","Overwrite Missing Fields","Ignore Read-Only Fields","Overwrite Sublists"],a:[0],
+e:"Official answer: A. Multi-Threading is the advanced option aimed at import speed and performance."},
+
+{n:47,d:"DST",obj:"Understand the use of CSV templates and saved mappings.",
+q:"A sales rep needs to import a set of Sales Orders into NetSuite. What types of CSV data sets can be uploaded using the Multiple Files to Upload feature? (Choose TWO.)",
+o:["Currency Type","Shipping Addresses","Sales Order Items Inventory Detail","Sales Order Items Tax Rates","Sales Order Item Promotions"],a:[1,2],
+e:"Official answer: B, C. Shipping Addresses and Sales Order Items Inventory Detail are available as additional files under Multiple Files to Upload."},
+
+{n:48,d:"DST",obj:"Analyze an error in the CSV Import process to determine the appropriate resolution.",
+q:"A CSV Journal Entry Import gives the error: \"Invalid entity reference key XXX for Currency X.\" Which actions may correct this error? (Choose TWO.)",
+o:["Check that the Entity Record is currently set as Inactive.","Check the Entity Record and ensure that the value in the CSV File has the same format as in NetSuite.","Check the Entity Record and ensure that it has the same Currency as the Journal Transaction Currency.","Check the Entity Record and ensure the Currency in the Journal Entry is the primary Currency for the entity.","Check the Entity Record associated with the subsidiary and ensure that the currencies match."],a:[1,2],
+e:"Official answer: B, C. Match the CSV value's format to the entity record, and make sure the entity's currency matches the journal's transaction currency."},
+
+{n:49,d:"DST",t:"match",obj:"Given a customer requirement, determine migration strategy for transaction history, opening balances and inventory counts.",
+q:"Match the strategy for entering on hand count for go-live with available options. Answer options may be used more than once, or not at all.",
+left:["Assign Quantity On Hand at the time of creating Item records","Enter the Inventory Worksheet on the day of go-live","Enter the Inventory Adjustment on the day of go-live","Enter purchase transactions on the day of go-live"],
+right:["Manual Entry, CSV Import, Web Services. Valid in non-OneWorld only","Manual Entry, CSV Import, Web Services, OneWorld does not matter","Manual Entry and CSV Import only","Manual Entry and Web Services only"],
+a:[0,2,3,1],
+e:"Official answer: A → 1, B → 3, C → 4, D → 2."},
+
+{n:50,d:"DST",obj:"Organize the steps required to successfully complete an import of CSV records and sublist data.",
+q:"Which sublist on an Employee Record can be added or updated via CSV Import?",
+o:["Personal Information","Emergency Contact","Work Status","Global Permission"],a:[1],
+e:"Official answer: B. The Emergency Contact sublist is importable on the employee record."},
+
+{n:51,d:"SEC",obj:"Identify the implications of permissions related to accessing and manipulating data in bulk.",
+q:"Which two permissions will allow a user to impact data in bulk?",
+o:["SuiteScript","Web Query","CSV Import","Export Lists","Publish Search"],a:[0,2],
+e:"Official answer: A, C. SuiteScript and CSV Import both let a user change data en masse; exporting and publishing only read or share it."},
+
+{n:52,d:"SEC",obj:"Recognize recommended NetSuite practices for creating and assigning custom roles.",
+q:"Which two use cases can be met using only custom role configuration (no scripting)?",
+o:["Allow to Edit already existing Fulfill Sales Order transaction only, but not Create new Fulfill transactions.","Use the same custom role for all Sales Reps, automatically limiting them to see only data in their own subsidiary.","Define some fields on Sales Reps restricted Sales Order form to be editable when in Create mode, but then locked in Edit mode.","Restrict Sales Manager to Edit and View Orders from only Sales Rep reporting to them yet allow them to assign Customer to any Sales Rep in the company."],a:[1,3],
+e:"Official answer: B, D. Subsidiary restriction and the sales-manager hierarchy restriction are plain role configuration. Separating edit from create on one permission, and locking fields only in edit mode, both need scripting."}
+];
+
+const TESTS = {
+  practice: { name:"Practice bank", questions: BANK, custom:true,
+    blurb:"Questions written against the published exam blueprint. Build a session from any subject areas." },
+  sample:   { name:"Official sample test", questions: SAMPLE, custom:false,
+    blurb:"All 52 questions from NetSuite's published ERP Consultant Sample Test (May 2021), in their original order, including the three matching questions. NetSuite notes that none of these appear on the actual exam." }
+};
+
 </script>
 
 <script>
@@ -773,9 +1104,15 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
     return h.toString(36);
   }
-  BANK.forEach(q => { q.id = qid(q.q); });
   const BY_ID = {};
-  BANK.forEach(q => { BY_ID[q.id] = q; });
+  Object.keys(TESTS).forEach(key => {
+    const prefix = key === "practice" ? "" : key.charAt(0) + ":";
+    TESTS[key].questions.forEach(q => {
+      q.id = prefix + qid(q.q);
+      q.test = key;
+      BY_ID[q.id] = q;
+    });
+  });
 
   /* ---------- persistence ---------- */
   const KEY = "netsuite-test-bank.v1";
@@ -823,9 +1160,11 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
 
   /* ---------- session state ---------- */
   const state = {
+    test: "practice",
     domains: new Set(Object.keys(DOMAINS)),
     count: 20,
     source: "all",
+    match: [],
     shuffle: true,
     revealN: true,
     queue: [],
@@ -853,9 +1192,10 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
   function stat(qId){ return DB.q[qId] || [0, 0]; }
 
   /* ---------- setup screen ---------- */
+  const testOf = () => TESTS[state.test];
   const bankByDomain = {};
   BANK.forEach(q => { (bankByDomain[q.d] = bankByDomain[q.d] || []).push(q); });
-  $("#bank-size").textContent = BANK.length + " questions in bank";
+  $("#bank-size").textContent = (BANK.length + SAMPLE.length) + " questions across 2 tests";
 
   function inSource(q){
     const s = stat(q.id);
@@ -863,16 +1203,44 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     if (state.source === "unseen") return s[0] === 0;
     return true;
   }
-  function pool(){ return BANK.filter(q => state.domains.has(q.d) && inSource(q)); }
+  function inDomain(q){ return testOf().custom ? state.domains.has(q.d) : true; }
+  function pool(){ return testOf().questions.filter(q => inDomain(q) && inSource(q)); }
   function sourceCount(k){
     const prev = state.source;
     state.source = k;
-    const n = BANK.filter(q => state.domains.has(q.d) && inSource(q)).length;
+    const n = testOf().questions.filter(q => inDomain(q) && inSource(q)).length;
     state.source = prev;
     return n;
   }
+  function sessionQuestions(){
+    const p = pool();
+    if (!testOf().custom) return p;
+    const sh = shuffled(p);
+    const take = state.count === "All" ? sh.length : Math.min(state.count, sh.length);
+    return sh.slice(0, take);
+  }
 
   function buildChips(){
+    const twrap = $("#test-chips");
+    twrap.innerHTML = "";
+    Object.keys(TESTS).forEach(key => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.test = key;
+      b.innerHTML = TESTS[key].name + ' <span class="n">' + TESTS[key].questions.length + "</span>";
+      b.setAttribute("aria-pressed", state.test === key);
+      b.addEventListener("click", () => {
+        state.test = key;
+        state.source = "all";
+        twrap.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.test === key));
+        $("#source-chips").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.src === "all"));
+        applyTestUI();
+        syncSetup();
+      });
+      twrap.appendChild(b);
+    });
+
     const wrap = $("#domain-chips");
     wrap.innerHTML = "";
     Object.keys(DOMAINS).forEach(code => {
@@ -926,6 +1294,14 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     });
   }
 
+  function applyTestUI(){
+    const custom = testOf().custom;
+    $("#area-section").classList.toggle("hidden", !custom);
+    $("#count-section").classList.toggle("hidden", !custom);
+    $("#test-blurb").textContent = testOf().blurb;
+    $("#opt-shuffle").checked = state.shuffle = custom;
+  }
+
   function syncSetup(){
     $("#source-chips").querySelectorAll(".chip").forEach(c => {
       const n = sourceCount(c.dataset.src);
@@ -940,8 +1316,9 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
       }
     });
     const n = pool().length;
-    const take = state.count === "All" ? n : Math.min(state.count, n);
-    $("#setup-summary").textContent = n === 0 ? "Nothing matches" : take + " of " + n + " available";
+    const take = sessionQuestions().length;
+    $("#setup-summary").textContent = n === 0 ? "Nothing matches"
+      : (testOf().custom ? take + " of " + n + " available" : take + " questions");
     $("#start-btn").disabled = n === 0;
   }
 
@@ -1027,10 +1404,10 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     runs.slice(-8).reverse().forEach(r => {
       const pct = r.n ? Math.round(r.ok / r.n * 100) : 0;
       const colour = pct >= 70 ? "var(--ok)" : pct >= 50 ? "var(--flag)" : "var(--no)";
-      const areas = Object.keys(r.dom || {}).length;
+      const label = (TESTS[r.test] || TESTS.practice).name;
       html.push("<li>" +
         '<span class="when">' + fmtDate(r.t) + "</span>" +
-        '<span class="what">' + r.ok + " of " + r.n + " &middot; " + areas + (areas === 1 ? " area" : " areas") + "</span>" +
+        '<span class="what">' + r.ok + " of " + r.n + " &middot; " + label + "</span>" +
         '<span class="sc" style="color:' + colour + '">' + pct + "%</span>" +
       "</li>");
     });
@@ -1049,10 +1426,14 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
 
   /* ---------- session lifecycle ---------- */
   function prepare(q, order){
+    if (q.t === "match"){
+      return { src:q, kind:"match", order:null, left:q.left, right:q.right, answers:q.a.slice() };
+    }
     const ord = order || (state.shuffle ? shuffled(q.o.map((_, i) => i)) : q.o.map((_, i) => i));
     return {
       src: q,
       order: ord,
+      kind: "mc",
       opts: ord.map(i => q.o[i]),
       answers: new Set(ord.map((orig, pos) => q.a.includes(orig) ? pos : -1).filter(p => p >= 0))
     };
@@ -1063,7 +1444,7 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
       revealN: state.revealN,
       idx: state.idx,
       queue: state.queue.map(item => ({ id: item.src.id, order: item.order })),
-      log: state.log.map(l => ({ correct: l.correct, picked: [...l.picked] }))
+      log: state.log.map(l => ({ correct: l.correct, picked: l.picked ? [...l.picked] : [], match: l.match || null }))
     };
     persist();
   }
@@ -1082,11 +1463,7 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     window.scrollTo({ top: 0 });
   }
 
-  $("#start-btn").addEventListener("click", () => {
-    const p = shuffled(pool());
-    const take = state.count === "All" ? p.length : Math.min(state.count, p.length);
-    start(p.slice(0, take));
-  });
+  $("#start-btn").addEventListener("click", () => { start(sessionQuestions()); });
 
   /* ---------- resume ---------- */
   function showResumeBar(){
@@ -1109,7 +1486,8 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     state.log = (a.log || []).slice(0, state.idx).map((l, i) => ({
       q: state.queue[i],
       correct: !!l.correct,
-      picked: new Set(l.picked || [])
+      picked: new Set(l.picked || []),
+      match: l.match || null
     }));
     show("#screen-quiz");
     render();
@@ -1128,10 +1506,26 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     state.graded = false;
     state.picked = new Set();
 
+    state.match = q.kind === "match" ? q.left.map(() => null) : [];
+
     $("#q-domain").textContent = DOMAINS[q.src.d];
-    $("#q-selectn").textContent = state.revealN ? "Select " + q.answers.size : "Select all that apply";
+    $("#q-selectn").textContent = q.kind === "match"
+      ? "Match all " + q.left.length
+      : (state.revealN ? "Select " + q.answers.size : "Select all that apply");
     $("#q-text").textContent = q.src.q;
-    $("#q-counter").textContent = pad(state.idx + 1) + " / " + pad(state.queue.length);
+
+    const obj = $("#q-objective");
+    if (q.src.obj){
+      obj.innerHTML = "<b>Exam objective</b>";
+      obj.appendChild(document.createTextNode(q.src.obj));
+      obj.classList.remove("hidden");
+    } else {
+      obj.classList.add("hidden");
+    }
+
+    $("#q-counter").textContent = q.src.n
+      ? "Q" + pad(q.src.n) + " · " + pad(state.idx + 1) + " / " + pad(state.queue.length)
+      : pad(state.idx + 1) + " / " + pad(state.queue.length);
     $("#track-fill").style.width = (state.idx / state.queue.length * 100) + "%";
 
     const ok = state.log.filter(l => l.correct).length;
@@ -1141,6 +1535,55 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     const ul = $("#q-opts");
     ul.className = "opts";
     ul.innerHTML = "";
+
+    if (q.kind === "match"){
+      ul.classList.add("match");
+      const key = document.createElement("li");
+      key.className = "match-key";
+      const ol = document.createElement("ol");
+      q.right.forEach(r => {
+        const li = document.createElement("li");
+        li.textContent = r;
+        ol.appendChild(li);
+      });
+      key.innerHTML = '<span class="eyebrow">Choose from</span>';
+      key.appendChild(ol);
+      ul.appendChild(key);
+
+      q.left.forEach((text, i) => {
+        const li = document.createElement("li");
+        li.className = "mrow";
+        li.innerHTML = '<span class="opt-key">' + KEYS[i] + '</span><span class="mtext"></span>';
+        li.querySelector(".mtext").textContent = text;
+        const sel = document.createElement("select");
+        sel.className = "msel";
+        sel.setAttribute("aria-label", "Match for " + KEYS[i]);
+        const none = document.createElement("option");
+        none.value = "";
+        none.textContent = "— choose —";
+        sel.appendChild(none);
+        q.right.forEach((r, ri) => {
+          const o = document.createElement("option");
+          o.value = ri;
+          o.textContent = (ri + 1) + ". " + r;
+          sel.appendChild(o);
+        });
+        sel.addEventListener("change", () => {
+          if (state.graded) return;
+          state.match[i] = sel.value === "" ? null : parseInt(sel.value, 10);
+          updateHint();
+        });
+        li.appendChild(sel);
+        ul.appendChild(li);
+      });
+
+      $("#q-verdict").classList.add("hidden");
+      $("#primary-btn").textContent = "Check answer";
+      updateHint();
+      saveActive();
+      return;
+    }
+
     q.opts.forEach((text, i) => {
       const li = document.createElement("li");
       const lab = document.createElement("label");
@@ -1153,6 +1596,10 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
       const cb = lab.querySelector("input");
       cb.addEventListener("change", () => {
         if (state.graded){ cb.checked = state.picked.has(i); return; }
+        if (cb.checked && state.revealN && q.answers.size === 1){
+          state.picked.clear();
+          ul.querySelectorAll("input").forEach(other => { if (other !== cb) other.checked = false; });
+        }
         if (cb.checked) state.picked.add(i); else state.picked.delete(i);
         updateHint();
       });
@@ -1173,6 +1620,14 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
         : 'Press <span class="kbd">Enter</span> to see your score';
       return;
     }
+    const q = state.queue[state.idx];
+    if (q && q.kind === "match"){
+      const done = state.match.filter(v => v !== null).length;
+      $("#quiz-hint").textContent = done === q.left.length
+        ? "All " + q.left.length + " matched — no partial credit on matching questions"
+        : done + " of " + q.left.length + " matched";
+      return;
+    }
     const n = state.picked.size;
     $("#quiz-hint").textContent = n === 0
       ? "Select every choice you believe is correct"
@@ -1181,9 +1636,32 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
 
   function grade(){
     const q = state.queue[state.idx];
-    const correct = sameSet(state.picked, q.answers);
     state.graded = true;
+    const correct = q.kind === "match"
+      ? q.answers.every((ans, i) => state.match[i] === ans)
+      : sameSet(state.picked, q.answers);
 
+    if (q.kind === "match") gradeMatch(q, correct);
+    else gradeMc(q);
+
+    finishGrade(q, correct);
+  }
+
+  function gradeMatch(q, correct){
+    $("#q-opts").classList.add("graded");
+    $("#q-opts").querySelectorAll(".mrow").forEach((row, i) => {
+      const hit = state.match[i] === q.answers[i];
+      row.classList.add(hit ? "is-hit" : "is-wrong");
+      const m = document.createElement("span");
+      m.className = "mmark";
+      m.textContent = hit
+        ? "Correct"
+        : "Incorrect — the answer is " + (q.answers[i] + 1);
+      row.appendChild(m);
+    });
+  }
+
+  function gradeMc(q){
     $("#q-opts").className = "opts graded";
     $("#q-opts").querySelectorAll(".opt").forEach((lab, i) => {
       const isAnswer = q.answers.has(i);
@@ -1199,19 +1677,36 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
         lab.querySelector(".opt-text").appendChild(s);
       }
     });
+  }
 
+  function finishGrade(q, correct){
     const v = $("#q-verdict");
     v.classList.remove("hidden", "good", "bad");
     v.classList.add(correct ? "good" : "bad");
     $("#verdict-title").textContent = correct ? "Correct" : "Not quite";
-    const answerKey = [...q.answers].sort((a, b) => a - b).map(i => KEYS[i]).join(", ");
-    const yourKey = [...state.picked].sort((a, b) => a - b).map(i => KEYS[i]).join(", ") || "nothing";
-    $("#verdict-keyline").textContent = correct
-      ? "Answer: " + answerKey
-      : "Answer: " + answerKey + "   ·   You chose: " + yourKey;
+
+    if (q.kind === "match"){
+      const answerKey = q.answers.map((r, i) => KEYS[i] + "\u2192" + (r + 1)).join("  ·  ");
+      const yourKey = state.match.map((r, i) => KEYS[i] + "\u2192" + (r === null ? "?" : r + 1)).join("  ·  ");
+      $("#verdict-keyline").textContent = correct
+        ? "Answer: " + answerKey
+        : "Answer: " + answerKey + "\n You chose: " + yourKey;
+      $("#verdict-keyline").style.whiteSpace = "pre-line";
+    } else {
+      const answerKey = [...q.answers].sort((a, b) => a - b).map(i => KEYS[i]).join(", ");
+      const yourKey = [...state.picked].sort((a, b) => a - b).map(i => KEYS[i]).join(", ") || "nothing";
+      $("#verdict-keyline").style.whiteSpace = "";
+      $("#verdict-keyline").textContent = correct
+        ? "Answer: " + answerKey
+        : "Answer: " + answerKey + "   ·   You chose: " + yourKey;
+    }
     $("#verdict-exp").textContent = q.src.e;
 
-    state.log.push({ q: q, correct: correct, picked: new Set(state.picked) });
+    state.log.push({
+      q: q, correct: correct,
+      picked: new Set(state.picked),
+      match: q.kind === "match" ? state.match.slice() : null
+    });
 
     const rec = DB.q[q.src.id] || [0, 0];
     rec[0] += 1;
@@ -1251,6 +1746,8 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
       state.graded ? next() : grade();
       return;
     }
+    const cur = state.queue[state.idx];
+    if (cur && cur.kind === "match") return;
     const n = parseInt(e.key, 10);
     if (!state.graded && n >= 1 && n <= 6){
       const cb = $("#q-opts").querySelectorAll("input")[n - 1];
@@ -1307,7 +1804,7 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     const priorQ = DB.runs.reduce((a, r) => a + r.n, 0);
     const priorOk = DB.runs.reduce((a, r) => a + r.ok, 0);
     DB.runs.push({
-      t: Date.now(), n: total, ok: ok, dom: dom,
+      t: Date.now(), n: total, ok: ok, dom: dom, test: state.test,
       missed: state.log.filter(l => !l.correct).map(l => l.q.src.id)
     });
     if (DB.runs.length > MAX_RUNS) DB.runs = DB.runs.slice(-MAX_RUNS);
@@ -1365,6 +1862,29 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
           '<p class="rexp"></p>';
         div.querySelector(".rq").textContent = q.src.q;
         const youBox = div.querySelector(".you .txt");
+
+        if (q.kind === "match"){
+          youBox.classList.add("pairs");
+          div.querySelector(".ans .txt").classList.add("pairs");
+          (l.match || []).forEach((r, i) => {
+            if (i){
+              const sep = document.createElement("span");
+              sep.className = "sep";
+              sep.textContent = " · ";
+              youBox.appendChild(sep);
+            }
+            const sp = document.createElement("span");
+            sp.className = r === q.answers[i] ? "pick-ok" : "pick-no";
+            sp.textContent = KEYS[i] + "\u2192" + (r === null ? "?" : r + 1);
+            youBox.appendChild(sp);
+          });
+          div.querySelector(".ans .txt").textContent =
+            q.answers.map((r, i) => KEYS[i] + "\u2192" + (r + 1)).join("  ·  ");
+          div.querySelector(".rexp").textContent = q.src.e;
+          rl.appendChild(div);
+          return;
+        }
+
         const picks = [...l.picked].sort((a, b) => a - b);
         if (picks.length === 0){
           const em = document.createElement("span");
@@ -1406,6 +1926,7 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
   });
 
   buildChips();
+  applyTestUI();
   syncSetup();
   renderHistory();
   showResumeBar();
