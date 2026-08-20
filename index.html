@@ -1,0 +1,1070 @@
+<title>NetSuite ERP Consultant Test Bank</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap">
+<style>
+:root{
+  --ground:#EFF2EE; --surface:#FFFFFF; --surface-2:#F7F9F6;
+  --ink:#131819; --ink-2:#3D4A4D; --muted:#66757A;
+  --rule:#D3DCD7; --rule-2:#E4EAE5;
+  --accent:#0E4A59; --accent-2:#0B3B47; --accent-soft:#DDEBEE;
+  --ok:#1C6B45; --ok-soft:#E2F0E8; --ok-rule:#9CCBB2;
+  --no:#9E2B22; --no-soft:#F8E5E2; --no-rule:#DDA9A2;
+  --flag:#8A6410; --flag-soft:#F6EEDC;
+  --on-accent:#FFFFFF;
+  --shadow:0 1px 2px rgba(19,24,25,.05), 0 8px 24px -12px rgba(19,24,25,.18);
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0D1113; --surface:#141A1C; --surface-2:#1A2225;
+    --ink:#E9EEEC; --ink-2:#C0CBC9; --muted:#8B9C9F;
+    --rule:#283336; --rule-2:#1F292B;
+    --accent:#63C2D6; --accent-2:#8ED6E5; --accent-soft:#0F3038;
+    --ok:#5FBE8B; --ok-soft:#12301F; --ok-rule:#2C6244;
+    --no:#E58077; --no-soft:#3A1A16; --no-rule:#7A3830;
+    --flag:#D9AB57; --flag-soft:#33270F;
+    --on-accent:#0D1113;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0D1113; --surface:#141A1C; --surface-2:#1A2225;
+  --ink:#E9EEEC; --ink-2:#C0CBC9; --muted:#8B9C9F;
+  --rule:#283336; --rule-2:#1F292B;
+  --accent:#63C2D6; --accent-2:#8ED6E5; --accent-soft:#0F3038;
+  --ok:#5FBE8B; --ok-soft:#12301F; --ok-rule:#2C6244;
+  --no:#E58077; --no-soft:#3A1A16; --no-rule:#7A3830;
+  --flag:#D9AB57; --flag-soft:#33270F;
+  --on-accent:#0D1113;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px 80px}
+.eyebrow{
+  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--muted);
+}
+h1,h2,h3{font-family:var(--serif); text-wrap:balance; margin:0; line-height:1.2}
+button{font-family:inherit; font-size:inherit; cursor:pointer}
+button:focus-visible,label:focus-within,input:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* ---- masthead ---- */
+.masthead{border-bottom:1px solid var(--rule); padding:34px 0 20px; margin-bottom:28px}
+.masthead h1{font-size:34px; font-weight:700; letter-spacing:-.01em; margin:8px 0 6px}
+.masthead p{margin:0; color:var(--ink-2); max-width:62ch; font-size:15px}
+.mast-row{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+/* ---- panels ---- */
+.panel{
+  background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+  box-shadow:var(--shadow);
+}
+.panel-head{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 18px; border-bottom:1px solid var(--rule); background:var(--surface-2);
+  flex-wrap:wrap;
+}
+.panel-body{padding:20px 22px}
+
+/* ---- setup ---- */
+.setup-section{padding:20px 22px; border-bottom:1px solid var(--rule-2)}
+.setup-section:last-of-type{border-bottom:0}
+.setup-section h3{font-size:15px; font-weight:600; margin-bottom:3px}
+.setup-section .hint{color:var(--muted); font-size:13px; margin:0 0 14px}
+.chips{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 12px; border:1px solid var(--rule); background:var(--surface);
+  color:var(--ink-2); border-radius:2px; font-size:13.5px; font-weight:500;
+  transition:background .12s, border-color .12s, color .12s;
+}
+.chip .n{font-family:var(--mono); font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent-soft); border-color:var(--accent); color:var(--accent-2)}
+.chip[aria-pressed="true"] .n{color:var(--accent-2)}
+.mini-links{display:flex; gap:14px; margin-top:12px}
+.linkbtn{
+  background:none; border:0; padding:0; color:var(--accent); font-size:12.5px;
+  font-weight:600; text-decoration:underline; text-underline-offset:3px;
+}
+.switch{display:flex; align-items:center; gap:10px; font-size:14px; color:var(--ink-2); cursor:pointer}
+.switch input{width:16px; height:16px; accent-color:var(--accent); cursor:pointer}
+
+/* ---- buttons ---- */
+.btn{
+  border:1px solid var(--accent); background:var(--accent); color:var(--on-accent);
+  padding:11px 20px; border-radius:2px; font-weight:600; font-size:14.5px;
+  letter-spacing:.01em; transition:opacity .12s;
+}
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.4; cursor:not-allowed}
+.btn-ghost{
+  background:none; color:var(--accent); border:1px solid var(--rule);
+}
+.btn-ghost:hover{border-color:var(--accent); opacity:1}
+.btn-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+/* ---- progress ---- */
+.statusbar{
+  display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  padding:11px 18px; border:1px solid var(--rule); border-bottom:0;
+  background:var(--surface-2); border-radius:3px 3px 0 0;
+}
+.tally{display:flex; gap:14px; font-family:var(--mono); font-size:12.5px; font-variant-numeric:tabular-nums}
+.tally b{font-weight:600}
+.t-ok b{color:var(--ok)} .t-no b{color:var(--no)}
+.track{flex:1; min-width:120px; height:4px; background:var(--rule); border-radius:2px; overflow:hidden}
+.track > i{display:block; height:100%; background:var(--accent); width:0; transition:width .25s ease}
+.counter{font-family:var(--mono); font-size:12.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+
+/* ---- question ---- */
+.qhead{
+  display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+  padding:14px 22px; border-bottom:1px solid var(--rule); flex-wrap:wrap;
+}
+.domain-tag{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--accent-2); background:var(--accent-soft); padding:4px 8px; border-radius:2px;
+}
+.select-n{font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.qtext{
+  font-family:var(--serif); font-size:20.5px; line-height:1.38; font-weight:600;
+  padding:22px 22px 6px; margin:0; text-wrap:pretty;
+}
+.opts{list-style:none; margin:14px 0 0; padding:0; border-top:1px solid var(--rule-2)}
+.opt{
+  position:relative;
+  display:grid; grid-template-columns:26px 20px 1fr; align-items:start; gap:12px;
+  padding:13px 22px; border-bottom:1px solid var(--rule-2); cursor:pointer;
+  border-left:3px solid transparent; transition:background .1s;
+}
+.opt:hover{background:var(--surface-2)}
+.opt input{position:absolute; left:22px; top:15px; opacity:0; width:18px; height:18px; margin:0; cursor:pointer}
+.opt-key{
+  font-family:var(--mono); font-size:12px; color:var(--muted); padding-top:3px;
+  font-weight:500;
+}
+.opt-box{
+  width:18px; height:18px; margin-top:2px; border:1.5px solid var(--rule);
+  border-radius:2px; background:var(--surface); position:relative; flex:none;
+  transition:border-color .12s, background .12s;
+}
+.opt:hover .opt-box{border-color:var(--accent)}
+.opt input:checked + .opt-box{background:var(--accent); border-color:var(--accent)}
+.opt input:checked + .opt-box::after{
+  content:""; position:absolute; left:5px; top:1px; width:5px; height:10px;
+  border:solid var(--on-accent); border-width:0 2px 2px 0; transform:rotate(43deg);
+}
+.opt-text{font-size:15.5px; color:var(--ink-2); line-height:1.5}
+.opt .mark{
+  font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase;
+  display:block; margin-top:5px; font-weight:600;
+}
+
+/* graded states */
+.graded .opt{cursor:default}
+.graded .opt:hover{background:transparent}
+.graded .opt:hover .opt-box{border-color:var(--rule)}
+.opt.is-hit{background:var(--ok-soft); border-left-color:var(--ok)}
+.opt.is-hit .opt-box{border-color:var(--ok); background:var(--ok)}
+.opt.is-hit .mark{color:var(--ok)}
+.opt.is-miss{background:var(--ok-soft); border-left-color:var(--ok-rule)}
+.opt.is-miss .opt-box{border-color:var(--ok-rule); background:transparent}
+.opt.is-miss .mark{color:var(--ok)}
+.opt.is-wrong{background:var(--no-soft); border-left-color:var(--no)}
+.opt.is-wrong .opt-box{border-color:var(--no); background:var(--no)}
+.opt.is-wrong .mark{color:var(--no)}
+
+/* ---- verdict ---- */
+.verdict{padding:18px 22px; border-top:1px solid var(--rule); border-left:3px solid var(--rule)}
+.verdict.good{background:var(--ok-soft); border-left-color:var(--ok)}
+.verdict.bad{background:var(--no-soft); border-left-color:var(--no)}
+.verdict h3{
+  font-family:var(--sans); font-size:13px; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; margin-bottom:7px;
+}
+.verdict.good h3{color:var(--ok)} .verdict.bad h3{color:var(--no)}
+.verdict p{margin:0; font-size:15px; color:var(--ink-2); line-height:1.6; max-width:66ch}
+.verdict .keyline{
+  font-family:var(--mono); font-size:12.5px; color:var(--ink-2); margin:0 0 9px;
+}
+.actions{
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  padding:16px 22px; border-top:1px solid var(--rule); background:var(--surface-2);
+  flex-wrap:wrap;
+}
+.kbd-hint{font-family:var(--mono); font-size:11.5px; color:var(--muted)}
+.kbd{
+  border:1px solid var(--rule); border-bottom-width:2px; border-radius:3px;
+  padding:1px 5px; background:var(--surface);
+}
+
+/* ---- results ---- */
+.score-hero{display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; padding:26px 22px 20px}
+.score-big{font-family:var(--mono); font-size:56px; font-weight:600; line-height:1; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.score-meta{color:var(--muted); font-size:14px}
+.score-meta b{color:var(--ink); font-family:var(--mono); font-variant-numeric:tabular-nums}
+.verdict-line{font-family:var(--serif); font-size:18px; font-weight:600; padding:0 22px 20px; color:var(--ink-2)}
+.tbl-scroll{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:14px}
+th,td{padding:10px 14px; text-align:left; border-bottom:1px solid var(--rule-2)}
+th{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); font-weight:500; border-bottom:1px solid var(--rule); white-space:nowrap;
+}
+td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+.bar{display:inline-block; height:6px; border-radius:1px; background:var(--accent); vertical-align:middle; min-width:2px}
+.bar-cell{width:120px}
+.review{border-top:1px solid var(--rule)}
+.review-item{padding:18px 22px; border-bottom:1px solid var(--rule-2)}
+.review-item .rq{font-family:var(--serif); font-size:16.5px; font-weight:600; margin:6px 0 10px; line-height:1.4}
+.review-line{font-size:14px; color:var(--ink-2); margin:0 0 5px; display:flex; gap:8px}
+.review-line .lbl{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); flex:none; width:62px; padding-top:3px;
+}
+.review-line.ans .txt{color:var(--ok)}
+.review-line.you .pick-ok{color:var(--ok)}
+.review-line.you .pick-no{color:var(--no)}
+.review-line.you .none{color:var(--muted); font-style:italic}
+.review-line .sep{color:var(--rule); padding:0 2px}
+.review-item .rexp{font-size:14px; color:var(--muted); margin:9px 0 0; line-height:1.55; max-width:66ch}
+.empty{padding:26px 22px; color:var(--muted); font-size:14.5px}
+.foot{margin-top:26px; padding-top:16px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px; line-height:1.6}
+.hidden{display:none !important}
+@media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
+@media (max-width:560px){
+  .masthead h1{font-size:27px}
+  .qtext{font-size:18.5px; padding:18px 16px 4px}
+  .opt{padding:12px 16px; grid-template-columns:22px 20px 1fr; gap:9px}
+  .qhead,.verdict,.actions,.setup-section,.panel-body,.review-item{padding-left:16px; padding-right:16px}
+  .score-hero{padding-left:16px; padding-right:16px}
+  .verdict-line{padding-left:16px; padding-right:16px}
+  th,td{padding:9px 10px}
+}
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="mast-row">
+      <div>
+        <div class="eyebrow">Certification Practice &middot; Multiple Select</div>
+        <h1>NetSuite ERP Consultant Test Bank</h1>
+      </div>
+      <div class="eyebrow" id="bank-size"></div>
+    </div>
+    <p>Every question is multiple select. Pick all the answers you think are right, check them, and the graded answer with an explanation appears immediately. Your running score is tallied as you go.</p>
+  </header>
+
+  <!-- ============ SETUP ============ -->
+  <section class="panel" id="screen-setup">
+    <div class="panel-head">
+      <strong style="font-size:14px">Build your session</strong>
+      <span class="eyebrow" id="setup-summary"></span>
+    </div>
+
+    <div class="setup-section">
+      <h3>Subject areas</h3>
+      <p class="hint">Exam blueprint domains. Deselect any you want to skip.</p>
+      <div class="chips" id="domain-chips"></div>
+      <div class="mini-links">
+        <button class="linkbtn" id="pick-all" type="button">Select all</button>
+        <button class="linkbtn" id="pick-none" type="button">Clear all</button>
+      </div>
+    </div>
+
+    <div class="setup-section">
+      <h3>Question count</h3>
+      <p class="hint">Drawn at random from the areas you selected.</p>
+      <div class="chips" id="count-chips"></div>
+    </div>
+
+    <div class="setup-section">
+      <h3>Options</h3>
+      <label class="switch"><input type="checkbox" id="opt-shuffle" checked> Shuffle the answer choices within each question</label>
+      <label class="switch" style="margin-top:9px"><input type="checkbox" id="opt-reveal-n" checked> Tell me how many answers to select</label>
+    </div>
+
+    <div class="actions">
+      <span class="kbd-hint">Keys <span class="kbd">1</span>&ndash;<span class="kbd">6</span> toggle choices &middot; <span class="kbd">Enter</span> checks &amp; advances</span>
+      <button class="btn" id="start-btn" type="button">Start test</button>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section id="screen-quiz" class="hidden">
+    <div class="statusbar">
+      <span class="counter" id="q-counter">01 / 20</span>
+      <span class="track"><i id="track-fill"></i></span>
+      <span class="tally">
+        <span class="t-ok">Correct <b id="tally-ok">0</b></span>
+        <span class="t-no">Wrong <b id="tally-no">0</b></span>
+      </span>
+    </div>
+
+    <div class="panel" style="border-radius:0 0 3px 3px">
+      <div class="qhead">
+        <span class="domain-tag" id="q-domain">Record to Report</span>
+        <span class="select-n" id="q-selectn">Select 3</span>
+      </div>
+      <h2 class="qtext" id="q-text"></h2>
+      <ul class="opts" id="q-opts"></ul>
+      <div class="verdict hidden" id="q-verdict">
+        <h3 id="verdict-title"></h3>
+        <p class="keyline" id="verdict-keyline"></p>
+        <p id="verdict-exp"></p>
+      </div>
+      <div class="actions">
+        <span class="kbd-hint" id="quiz-hint"></span>
+        <div class="btn-row">
+          <button class="btn-ghost btn" id="quit-btn" type="button">End &amp; score</button>
+          <button class="btn" id="primary-btn" type="button">Check answer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section id="screen-results" class="hidden">
+    <div class="panel">
+      <div class="panel-head">
+        <strong style="font-size:14px">Session results</strong>
+        <span class="eyebrow" id="results-stamp"></span>
+      </div>
+
+      <div class="score-hero">
+        <span class="score-big" id="score-pct">0%</span>
+        <span class="score-meta"><b id="score-ok">0</b> correct &middot; <b id="score-no">0</b> wrong &middot; <b id="score-total">0</b> answered</span>
+      </div>
+      <p class="verdict-line" id="score-verdict"></p>
+
+      <div class="panel-head" style="border-top:1px solid var(--rule)">
+        <strong style="font-size:14px">By subject area</strong>
+      </div>
+      <div class="tbl-scroll">
+        <table id="domain-table">
+          <thead><tr>
+            <th>Subject area</th>
+            <th class="num">Asked</th>
+            <th class="num">Correct</th>
+            <th class="num">Score</th>
+            <th class="bar-cell"></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="panel-head" style="border-top:1px solid var(--rule)">
+        <strong style="font-size:14px">Questions you missed</strong>
+        <span class="eyebrow" id="missed-count"></span>
+      </div>
+      <div class="review" id="review-list"></div>
+
+      <div class="actions">
+        <span class="kbd-hint">Retry drills only the questions you got wrong.</span>
+        <div class="btn-row">
+          <button class="btn-ghost btn" id="new-btn" type="button">New session</button>
+          <button class="btn" id="retry-btn" type="button">Retry missed</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">
+    Practice questions written against the NetSuite ERP Consultant exam blueprint (Record to Report, Order to Cash, Design to Build, Procure to Pay, Analytics, Platform, Data Strategy, Data Security). These are study aids, not actual exam items &mdash; pair them with the official Study Guide and Sample Test.
+  </p>
+</div>
+
+<script>
+const DOMAINS = {
+  R2R:"Record to Report", O2C:"Order to Cash", P2P:"Procure to Pay", D2B:"Design to Build",
+  ANA:"Analytics", PLT:"Platform", DST:"Data Strategy", SEC:"Data Security"
+};
+
+const BANK = [
+/* ============ RECORD TO REPORT ============ */
+{d:"R2R",q:"In Manage Accounting Periods, which locks can a controller apply to a period to stop new postings before the period is fully closed?",
+o:["Lock A/R","Lock A/P","Lock Payroll","Lock Inventory","Lock Fixed Assets","Lock Banking"],a:[0,1,2],
+e:"Each period row offers Locked checkboxes for A/R, A/P, Payroll and All, plus the Closed and Allow Non-G/L Changes flags. There are no separate Inventory, Fixed Asset or Banking locks — those subledgers are governed by the A/R, A/P and All locks and by the period close itself."},
+
+{d:"R2R",q:"June is closed, but the controller needs to correct a mistyped customer PO number on a June invoice. Which statements are true?",
+o:["Checking Allow Non-G/L Changes on the period lets authorized users edit fields that do not affect the general ledger","The user's role needs the Allow Non-G/L Changes permission","The period must be fully reopened before any field can be edited","Non-G/L changes may alter amounts as long as the transaction total is unchanged","Non-G/L changes are excluded from System Notes"],a:[0,1],
+e:"Allow Non-G/L Changes is a per-period flag that, combined with the matching role permission, permits edits to non-posting fields (memo, PO number, custom fields) inside a closed period. Anything that would move the ledger — amounts, accounts, dates — still requires reopening. All edits are still captured in System Notes."},
+
+{d:"R2R",q:"Which exchange rate types does a OneWorld account use when consolidating subsidiary balances to the parent?",
+o:["Current","Average","Historical","Spot","Budget","Closing"],a:[0,1,2],
+e:"Consolidated exchange rates are maintained per period with three types: Current (used for balance sheet accounts), Average (income statement accounts) and Historical (equity). Spot, Budget and Closing are not NetSuite consolidated rate types."},
+
+{d:"R2R",q:"Which statements about a subsidiary's base currency are correct?",
+o:["It is set when the subsidiary is created and cannot be changed once transactions have posted","Balances are translated to the parent using consolidated exchange rates","Any user with the Subsidiaries permission can change it at will","All subsidiaries in a OneWorld account must share the parent's base currency","Base currency determines which fiscal calendar the subsidiary uses"],a:[0,1],
+e:"Base currency is effectively permanent once transactional history exists, which is why it is a critical design decision at implementation. Subsidiaries may each have their own base currency; consolidation to the parent uses the consolidated exchange rate table. Fiscal calendar is a separate field."},
+
+{d:"R2R",q:"Which statements about Multi-Book Accounting are correct?",
+o:["A secondary book can apply a different accounting method or revenue recognition treatment than the primary book","Chart of accounts mapping can direct a transaction to different accounts in different books","Each accounting book requires its own separate NetSuite account","Only the primary book supports foreign currency transactions","Secondary books must use the primary book's fiscal calendar"],a:[0,1],
+e:"Multi-Book maintains parallel books in one account — typical for local GAAP versus IFRS. Account mapping, differing revenue and depreciation rules, and separate fiscal calendars per book are all supported."},
+
+{d:"R2R",q:"Which statements about Automated Intercompany Management are correct?",
+o:["Accounts used in intercompany activity must be flagged to eliminate intercompany transactions","Elimination journal entries post to a subsidiary marked as an elimination subsidiary","Intercompany elimination requires a custom SuiteScript","Intercompany journal entries must be keyed separately in each subsidiary","The feature is only available in single-subsidiary accounts"],a:[0,1],
+e:"You flag the relevant accounts for elimination and designate an elimination subsidiary; the Eliminate Intercompany Transactions period close task then generates the elimination journals automatically. Intercompany journal entries handle both sides in one record."},
+
+{d:"R2R",q:"Which statements about statistical accounts are correct?",
+o:["They hold non-monetary quantities such as headcount or square footage","They can be referenced in financial report formulas to produce ratios and per-unit metrics","They post to the trial balance and affect net income","They must be assigned a transaction currency","They can only be populated through CSV import"],a:[0,1],
+e:"Statistical accounts capture non-financial measures used as allocation bases or report denominators. They are updated with statistical journal entries and never affect the trial balance or net income."},
+
+{d:"R2R",q:"Which statements about the Fixed Assets Management SuiteApp are correct?",
+o:["Assets can be generated from purchase transactions using the Asset Proposal process","Depreciation is calculated in batch by the Depreciate Assets process","Custom depreciation methods can be defined using formulas","Fixed Assets Management is native functionality requiring no SuiteApp installation","Asset disposals can only be recorded as manual journal entries"],a:[0,1,2],
+e:"FAM is a SuiteApp that must be installed. It proposes assets from posted purchases, runs scheduled depreciation in batch, supports standard and formula-based depreciation methods, and handles disposals and write-offs through its own processes."},
+
+{d:"R2R",q:"In a multi-currency OneWorld account, which tasks appear on the Period Close Checklist?",
+o:["Calculate Consolidated Exchange Rates","Revalue Open Foreign Currency Balances","Eliminate Intercompany Transactions","Run Bank Reconciliation","Rebuild Item Costing","Post Payroll Taxes"],a:[0,1,2],
+e:"The checklist adapts to enabled features. Multi-currency adds currency revaluation and consolidated rate calculation; OneWorld adds intercompany elimination and adjustments. Bank reconciliation and costing rebuilds are ongoing operational tasks, not checklist steps."},
+
+{d:"R2R",q:"Which statements about journal entry approval are correct?",
+o:["It is switched on with the Require Approvals on Journal Entries accounting preference","Approval routing can be replaced with custom rules built in SuiteFlow","Only the Administrator role may approve journal entries","Journal entries pending approval still post to the general ledger immediately","Approval is unavailable in OneWorld accounts"],a:[0,1],
+e:"The accounting preference puts new journals in Pending Approval status where they do not post until approved. Any role with the Approve Journal Entry permission can approve, and SuiteFlow can implement threshold- or department-based routing."},
+
+{d:"R2R",q:"Which statements about Advanced Revenue Management are correct?",
+o:["Revenue arrangements are generated from source transactions such as sales orders and invoices","Revenue elements carry the allocation amounts and the revenue recognition rule","Revenue recognition plans generate the recognition journal entries over time","Every period's revenue must be posted with a manual journal entry","Fair value price lists are not supported"],a:[0,1,2],
+e:"ARM creates a revenue arrangement holding revenue elements from the source transaction, allocates the transaction price using fair value, then builds revenue recognition plans that produce the periodic journals when you run Create Revenue Recognition Journal Entries."},
+
+{d:"R2R",q:"Which statements about budgets in NetSuite are correct?",
+o:["Budget amounts can be loaded by CSV import","Multiple budget categories are available when the Multiple Budgets feature is enabled","Budget versus actual comparison requires SuiteAnalytics Workbook","Budgets post journal entries to the general ledger","Budgets can only be entered at the company level, never by department or class"],a:[0,1],
+e:"Budgets are entered by account and period and can be dimensioned by department, class, location, customer or item. They never post to the ledger. Standard budget-versus-actual financial reports compare them without any additional module."},
+
+{d:"R2R",q:"A client operates in three countries and must report under both local GAAP and IFRS while consolidating monthly. Which capabilities address these requirements?",
+o:["OneWorld subsidiaries with consolidated exchange rates for monthly consolidation","Multi-Book Accounting to maintain parallel GAAP and IFRS books","Nexus records to drive country-specific tax determination","A separate NetSuite account for each country","Statistical accounts to translate foreign currency balances"],a:[0,1,2],
+e:"OneWorld gives the subsidiary hierarchy and consolidation, Multi-Book delivers parallel accounting treatments in the same account, and nexuses handle each country's tax rules. Separate accounts would defeat consolidation, and statistical accounts play no role in translation."},
+
+/* ============ ORDER TO CASH ============ */
+{d:"O2C",q:"In a standard order-to-cash cycle for a stocked item, which transactions post to the general ledger?",
+o:["Invoice","Item Fulfillment","Customer Payment","Sales Order","Estimate","Opportunity"],a:[0,1,2],
+e:"Sales orders, estimates and opportunities are non-posting commitments. The item fulfillment relieves inventory and posts COGS, the invoice recognizes revenue and A/R, and the customer payment clears A/R against undeposited funds or a bank account."},
+
+{d:"O2C",q:"Which statements distinguish a customer deposit from a customer payment?",
+o:["A customer deposit records cash received before an invoice exists","A deposit is later applied to an invoice or refunded to the customer","A customer payment increases accounts receivable","A deposit reduces accounts receivable at the moment it is recorded","Customer deposits require the Advanced Billing feature"],a:[0,1],
+e:"A deposit is prepayment against a sales order and posts to a customer deposit liability account, not A/R. A customer payment applies against an existing invoice and reduces A/R."},
+
+{d:"O2C",q:"A customer returns stock for credit. Which statements about the return flow are correct?",
+o:["The return authorization is a non-posting transaction","Receiving the return posts the items back into inventory","The credit memo reduces accounts receivable","The return authorization posts directly to the general ledger when approved","A cash refund must be issued before the credit memo can be created"],a:[0,1,2],
+e:"Return Authorization (non-posting) then Item Receipt (inventory and COGS reversal) then Credit Memo (A/R and revenue reversal). A refund, if any, is a separate customer refund transaction applied to the credit."},
+
+{d:"O2C",q:"Which mechanisms can set the price on a sales order line?",
+o:["Price levels defined on the item record","Quantity pricing brackets","Customer-specific pricing on the customer record","Prices are fixed at base price and can never be overridden on the order","Currency-specific pricing requires a duplicate item record"],a:[0,1,2],
+e:"NetSuite sources price from the customer's assigned price level, then quantity brackets, then any customer-specific item pricing — and a user with permission can still override the rate on the line. Multi-currency pricing is held on the same item record."},
+
+{d:"O2C",q:"Which statements about billing schedules are correct?",
+o:["A billing schedule on a sales order controls when and how much is invoiced","Milestone billing schedules invoice as project milestones are marked complete","Billing schedules post revenue directly to the general ledger","A sales order can apply only one schedule to the entire order, never per line","Billing schedules require Advanced Revenue Management"],a:[0,1],
+e:"Billing schedules govern invoicing cadence — they are a billing construct, not a revenue construct, and are independent of ARM. Schedules can be applied at the header or on individual lines."},
+
+{d:"O2C",q:"Which statements about customer credit limits are correct?",
+o:["The Customer Credit Limit Handling preference determines whether exceeding the limit warns the user or blocks the order","Setting Credit Hold to On overrides the automatic calculation and holds the customer regardless of balance","Credit limits are evaluated only at the point of invoicing","Credit holds cannot be overridden by any role","Credit limits can be set only at the subsidiary level"],a:[0,1],
+e:"Credit Hold has three settings — Auto, On and Off. Auto compares the balance to the credit limit; On forces a hold; Off exempts the customer. The company preference decides whether the check warns or enforces, and it applies at order entry as well as billing."},
+
+{d:"O2C",q:"Which statements correctly contrast drop shipment with special order?",
+o:["A drop ship purchase order sends goods directly from the vendor to the customer","A special order purchase order receives goods into your inventory first, then you fulfill to the customer","Both are generated from the linked sales order line","Drop shipped items are received into a warehouse location before shipping","Special orders bypass inventory entirely"],a:[0,1,2],
+e:"Both link a purchase order to a sales order line, and both are driven off the item or line setting. The difference is custody: drop ship never touches your warehouse, special order does and therefore produces an item receipt and an item fulfillment."},
+
+{d:"O2C",q:"Which statements about creating invoices are correct?",
+o:["Transactions > Sales > Bill Sales Orders can invoice many orders in a single run","An invoice can be created directly from a sales order or from its item fulfillment","Each invoice must be created individually from its own sales order","Bulk billing ignores any billing schedules on the orders","Bulk billing is available only for cash sales"],a:[0,1],
+e:"Bulk billing processes all orders ready to be billed, honoring billing schedules and the ship-versus-order billing preference. Individual invoices can still be raised from the order or the fulfillment."},
+
+{d:"O2C",q:"Which statements about collections tools are correct?",
+o:["Dunning letters can be issued automatically based on how many days an invoice is overdue","Customer statements present open invoices with aging","Finance charges post to accounts payable","Dunning requires a custom SuiteScript to run","Statements can only be produced one customer at a time"],a:[0,1],
+e:"The Dunning Letters feature drives escalating notices off dunning procedures and overdue days. Statements can be generated and emailed in bulk. Finance charges are receivables, posting to A/R and an income account."},
+
+{d:"O2C",q:"Which statements correctly contrast a cash sale with an invoice?",
+o:["A cash sale records the sale and the receipt of payment in one transaction","An invoice posts to accounts receivable until a customer payment is applied","A cash sale posts to accounts receivable","A cash sale cannot be created from a sales order","An invoice immediately reduces undeposited funds"],a:[0,1],
+e:"A cash sale debits undeposited funds or a bank account directly and never touches A/R. An invoice creates a receivable that a later customer payment clears. Both can be generated from a sales order depending on the order's payment terms."},
+
+{d:"O2C",q:"Which statements about sales orders are correct?",
+o:["The Require Approval on Sales Orders preference places new orders in Pending Approval status","A sales order remains non-posting throughout its entire lifecycle","A sales order posts revenue as soon as it is approved","Lines on a closed sales order can still be fulfilled","Sales orders cannot be partially fulfilled"],a:[0,1],
+e:"The sales order is a commitment record. It never posts; approval only releases it for fulfillment. Orders may be fulfilled and billed in parts, and closing a line removes the remaining commitment from demand."},
+
+/* ============ PROCURE TO PAY ============ */
+{d:"P2P",q:"Which three transactions make up a classic three-way match in NetSuite?",
+o:["Purchase Order","Item Receipt","Vendor Bill","Requisition","Vendor Payment","Request for Quote"],a:[0,1,2],
+e:"The three-way match compares what was ordered (purchase order), what arrived (item receipt) and what was invoiced (vendor bill). Requisitions precede the PO and payments follow the bill."},
+
+{d:"P2P",q:"Which procure-to-pay transactions post to the general ledger?",
+o:["Item Receipt","Vendor Bill","Purchase Order","Requisition","Purchase Contract"],a:[0,1],
+e:"Purchase orders, requisitions and purchase contracts are non-posting commitments. The item receipt debits inventory and credits accrued purchases; the vendor bill clears the accrual and credits accounts payable."},
+
+{d:"P2P",q:"Which statements about landed cost are correct?",
+o:["Landed cost can be allocated across lines by weight, quantity or value","Cost categories of type Landed Cost must be configured first","Landed cost can be applied on the item receipt or brought in from a separate bill","Landed cost only increases expense accounts and never affects inventory value","Landed cost requires the Advanced Inventory Management feature"],a:[0,1,2],
+e:"Landed cost capitalizes freight, duty and handling into inventory value. You define cost categories of type Landed Cost, then allocate on the item receipt by weight, quantity or value — or use landed cost per transaction to pull amounts from other bills."},
+
+{d:"P2P",q:"Which statements about requisitions are correct?",
+o:["Requisitions are non-posting and are converted into purchase orders","Approval routing can use the employee's approval limit or custom SuiteFlow rules","Requisitions receive inventory into stock","Every purchase order must originate from a requisition","Requisitions pay vendors directly"],a:[0,1],
+e:"A requisition is an internal request for goods or services. Once approved it is turned into one or more purchase orders through the Order Items page. It never posts and never touches inventory or cash."},
+
+{d:"P2P",q:"Which statements about vendor prepayments are correct?",
+o:["A vendor prepayment records cash paid before the bill exists and can be applied to bills later","Vendor prepayments post to a prepayment asset account","Vendor prepayments reduce accounts payable at the time they are recorded","Vendor prepayments require the Multi-Book Accounting feature","Prepayments can only be applied to purchase orders, never to bills"],a:[0,1],
+e:"The prepayment sits as an asset until it is applied to a vendor bill, at which point A/P is relieved. It can be linked to a purchase order for tracking but is applied against bills."},
+
+{d:"P2P",q:"Which statements about receiving and billing a purchase order are correct?",
+o:["A purchase order can be billed before it is received when the relevant preference allows it","Receiving a purchase order creates an item receipt that debits inventory and credits accrued purchases","Billing a purchase order relieves inventory","A purchase order must be fully received before any part of it can be billed","Item receipts do not post to the general ledger"],a:[0,1],
+e:"Receiving and billing are independent, partial-capable steps. The receipt establishes the inventory asset and the accrual; the bill converts the accrual into a payable. Inventory is only relieved on the outbound side."},
+
+{d:"P2P",q:"A warehouse is sending defective stock back to a vendor for credit. Which statements about the flow are correct?",
+o:["The vendor return authorization is a non-posting transaction","Shipping the return relieves inventory","The vendor credit reduces accounts payable","The vendor return authorization posts to accounts payable when approved","The original vendor payment must be voided before the return can be processed"],a:[0,1,2],
+e:"Vendor Return Authorization (non-posting), then an item fulfillment for the return shipment that credits inventory, then a vendor credit that debits A/P. The original payment is untouched; the credit is applied to a future bill or refunded."},
+
+{d:"P2P",q:"Which statements about paying vendors are correct?",
+o:["Many bills can be paid at once from the Pay Bills page","Both check printing and EFT are supported payment methods","A bill payment increases accounts payable","Bill payments post directly to expense accounts","Bill payments must be entered one bill at a time"],a:[0,1],
+e:"Pay Bills selects multiple open bills by due date, vendor or discount date and produces payments in bulk. The payment debits A/P and credits the bank; the expense was already recognized on the bill."},
+
+{d:"P2P",q:"Which statements about purchase approval routing are correct?",
+o:["Employee records carry a purchase approval limit used by standard approval routing","SuiteFlow can replace standard routing with custom rules based on amount, department or item","Approval limits are configured on the vendor record","Purchase orders can never require approval","Only administrators can approve purchase orders"],a:[0,1],
+e:"Standard routing walks the supervisor hierarchy comparing the amount to each approver's purchase limit on their employee record. Where that model is too rigid, SuiteFlow implements bespoke routing."},
+
+{d:"P2P",q:"Which statements about vendor records are correct?",
+o:["A vendor can be linked to a customer record so that balances can be offset against each other","Default expense accounts and payment terms can be defaulted from the vendor record","In OneWorld a vendor record can only ever be used by a single subsidiary","A vendor cannot transact in more than one currency"],a:[0,1],
+e:"Vendors carry defaults that flow onto bills, can be linked to a customer for netting, can be shared across subsidiaries in OneWorld, and can be assigned multiple currencies with one designated as primary."},
+
+/* ============ DESIGN TO BUILD ============ */
+{d:"D2B",q:"Which statements about assembly items are correct?",
+o:["An assembly has a bill of materials listing its member components","Building an assembly relieves component stock and increases finished goods stock","An assembly can be unbuilt to return components to stock","Components are relieved from stock when the sales order is entered","Assembly items cannot be lot numbered"],a:[0,1,2],
+e:"An assembly is stocked in its own right, with its own quantity and value. The build transaction converts components into the finished item; the unbuild reverses it. Assemblies support lot and serial numbering."},
+
+{d:"D2B",q:"Which statements correctly contrast a kit/package with an assembly?",
+o:["A kit is not stocked; its component items are relieved at fulfillment","An assembly is stocked and carries its own on-hand quantity and cost","Kits must be built with a work order before they can be sold","Kits carry their own inventory value","Assemblies cannot be sold directly to customers"],a:[0,1],
+e:"A kit is a selling convenience — a grouping that prices as one line but ships and costs as its components, with no inventory of its own. An assembly is a genuine manufactured item with its own stock and cost."},
+
+{d:"D2B",q:"Which statements about work orders are correct?",
+o:["A work order is a non-posting transaction","Work order issues and completions post to the ledger when WIP is enabled","A work order can be generated from a sales order line for an assembly","The assembly is built and added to stock the moment the work order is saved","Work orders can only be created by the demand planning engine"],a:[0,1],
+e:"The work order is a production commitment. Without WIP, an assembly build completes it; with WIP, issues move components into the WIP account and completions move value out into finished goods. Work orders can be raised manually, from a sales order, or by replenishment."},
+
+{d:"D2B",q:"Which statements about work in process and routing are correct?",
+o:["Manufacturing routing defines the sequence of operations with machine and labor time","With WIP enabled, production costs accumulate in a WIP account until completion","Manufacturing operation tasks track progress against each routing operation","Routings are mandatory for every assembly item","Enabling WIP removes the need for a work order"],a:[0,1,2],
+e:"Routing plus WIP gives operation-level tracking and cost accumulation. Routings are optional — simple assemblies can be built without them — and WIP is a costing behavior layered onto the work order, not a replacement for it."},
+
+{d:"D2B",q:"Which statements about bills of materials are correct?",
+o:["With Advanced BOM enabled, a bill of materials is its own record that can be assigned to multiple assemblies","BOM revisions carry effective start dates and obsolete dates","An assembly can only ever have a single bill of materials","BOM revisions are only relevant to SuiteCommerce sites","Editing a BOM retroactively restates previously completed builds"],a:[0,1],
+e:"Advanced BOM separates the BOM from the assembly so a common structure can be shared and versioned. Revisions are date-effective, so builds use the revision in force on the build date; historical builds are never restated."},
+
+{d:"D2B",q:"Which statements about inventory costing methods are correct?",
+o:["The costing method is set on the item record and cannot be changed once transactions exist for that item","Standard costing uses cost versions and generates purchase price and production variances","Specific costing requires the item to be lot or serial numbered","LIFO is not supported by NetSuite","Average costing recalculates the item's cost at the point of each sale"],a:[0,1,2],
+e:"NetSuite supports Average, FIFO, LIFO, Standard, Specific and Group Average. The method is fixed once there is history. Average cost is recalculated as inventory is received, not as it is sold."},
+
+{d:"D2B",q:"Which statements about lot and serial numbered items are correct?",
+o:["Lot numbered items track quantity by lot and can carry expiration dates","Serialized items track a unique number for every individual unit","Lot numbers are assigned when the sales order is entered","Numbered inventory requires the Bin Management feature to be enabled"],a:[0,1],
+e:"Numbers are assigned on inbound transactions (receipt or build) and selected on outbound ones (fulfillment). Bin management is an independent feature — you can use bins without numbered inventory and vice versa."},
+
+{d:"D2B",q:"Which statements correctly contrast a transfer order with an inventory transfer?",
+o:["A transfer order supports separate fulfillment and receipt steps with in-transit inventory","An inventory transfer moves stock between locations in a single step","A transfer order is non-posting until it is fulfilled and received","An inventory transfer requires an approved transfer order first","Transfer orders move stock between subsidiaries without any intercompany setup"],a:[0,1,2],
+e:"Use an inventory transfer for a same-day move you do not need to track in transit; use a transfer order when goods are in transit across periods or locations and require approval, shipping and receiving. Cross-subsidiary movement uses intercompany transfer orders and the associated setup."},
+
+{d:"D2B",q:"Which statements about inventory replenishment are correct?",
+o:["Reorder point and preferred stock level can be calculated automatically from demand history","The Order Items page lists items that have fallen below their reorder point","A reorder point cannot be entered manually on the item record","Demand planning removes the need to raise purchase orders","Reorder points are defined per subsidiary rather than per location"],a:[0,1],
+e:"Reorder points can be typed in manually on any inventory item; automatic calculation from historical or forecast demand is what Advanced Inventory Management adds. Replenishment surfaces the shortfalls, then you generate the purchase or work orders."},
+
+/* ============ ANALYTICS ============ */
+{d:"ANA",q:"Which capabilities are available with saved searches?",
+o:["Sending email alerts when records matching the search are created or updated","Publishing results as a dashboard portlet or a custom KPI","Exporting results to CSV, Excel or PDF","Saved searches cannot join to fields on related records","Search results can be scheduled for delivery only by an administrator"],a:[0,1,2],
+e:"Saved searches are NetSuite's general purpose query engine: joins across related records, summary and formula columns, alerts, portlets, KPIs, exports, and reuse by scripts through the search API."},
+
+{d:"ANA",q:"Which summary types can be applied to a column on the Results tab of a saved search?",
+o:["Group","Sum","Count","Median","Variance","Mode"],a:[0,1,2],
+e:"The available summary types are Group, Count, Sum, Minimum, Maximum and Average. Statistical measures such as median, variance and mode are not offered and would need a formula or an external tool."},
+
+{d:"ANA",q:"Which statements about saved search criteria are correct?",
+o:["The Standard subtab filters on field values while the Summary subtab filters on grouped results","Formula criteria allow filtering with SQL expressions","Criteria cannot be grouped with AND/OR logic","Criteria can only reference fields on the primary record type","Saved searches cannot filter on the user running the search"],a:[0,1],
+e:"Criteria support field filters, formula filters, expression mode with parentheses and AND/OR, joined-record fields, and dynamic filters such as Current User and relative date ranges. Summary criteria apply after grouping — the equivalent of a HAVING clause."},
+
+{d:"ANA",q:"Which statements about the Available Filters tab of a saved search are correct?",
+o:["Filters listed there appear above the results so the user can change them on the fly","Marking a filter Show in Footer displays it at the bottom of a dashboard portlet","Available filters permanently restrict which records the search returns","Available filters are usable only by administrators","A field must also exist as a criterion before it can be an available filter"],a:[0,1],
+e:"Available filters are interactive controls layered over the result set, not restrictions. They are independent of the Criteria tab, which is what actually limits the records returned."},
+
+{d:"ANA",q:"Which statements about saved search access are correct?",
+o:["Marking a search Public makes it visible to other users who have permission to that record type","The Audience tab shares a search with specific roles, departments, subsidiaries or employees","Only the search owner can ever run a saved search","Making a search public grants users access to records their role otherwise cannot see","Audience settings override the role's record permissions"],a:[0,1],
+e:"Sharing controls visibility of the search definition. The results are still filtered by each user's own role permissions and restrictions, so a shared search never leaks records a user is not entitled to see."},
+
+{d:"ANA",q:"Which statements about SuiteAnalytics Workbook are correct?",
+o:["Workbooks are built on datasets that define source record types, fields and criteria","A workbook can present pivot tables, charts and table views over the same dataset","Datasets can join related record types","Workbook output can be edited to update the underlying records","Workbooks replace the general ledger as the system of record"],a:[0,1,2],
+e:"Workbook separates the data layer (datasets, with joins and criteria) from the presentation layer (tables, pivots and charts). It is read-only analysis built on the analytics data source."},
+
+{d:"ANA",q:"Which statements about KPIs and dashboards are correct?",
+o:["Custom KPIs can be driven by saved searches","KPI scorecards compare KPIs across multiple date ranges and can include formula-based measures","An administrator can publish a dashboard to specific roles","Each user is limited to a single dashboard","The Reminders portlet cannot be driven by saved searches"],a:[0,1,2],
+e:"Standard and custom KPIs, KPI scorecards with comparative periods, published dashboards per role, and reminders built from saved searches are all core dashboard capabilities. Users have dashboards on multiple centers and tabs."},
+
+{d:"ANA",q:"Which statements about scheduling and alerting on saved searches are correct?",
+o:["A saved search can be emailed on a recurring schedule to chosen recipients","Alerts can email users when records are created or updated to match the search","Scheduled search delivery requires a scheduled SuiteScript","Emailed search results can only be sent to internal employees","Results cannot be attached to the email as a file"],a:[0,1],
+e:"The Email tab of a saved search handles both models: a schedule that sends the current result set with results attached as CSV, Excel or PDF, and an event-driven alert triggered by record updates."},
+
+{d:"ANA",q:"Which statements correctly contrast reports with saved searches?",
+o:["Financial statements are customized in the Financial Report Builder, which supports formula rows and account hierarchies","Reports can be scheduled for delivery and support drill-down into underlying transactions","Reports allow the same arbitrary record joins as saved searches","Reports cannot be filtered by subsidiary in a OneWorld account","Only saved searches support drill-down"],a:[0,1],
+e:"Reports are structured around predefined record relationships and are the right tool for financial statements and standard operational reporting; saved searches trade that structure for flexible joins and formulas. Both drill down and both can be scheduled."},
+
+/* ============ PLATFORM ============ */
+{d:"PLT",q:"Which statements about custom fields are correct?",
+o:["The Applies To tab determines which record types display the field","Sourcing and Filtering can automatically populate the value from a related record","Validation and Defaulting can make the field mandatory and set a default value","Custom fields are unavailable as saved search criteria or results columns","A custom field's type can be changed freely after data has been entered"],a:[0,1,2],
+e:"Custom fields are configured across Applies To, Display, Validation & Defaulting, Sourcing & Filtering and Access subtabs, and are fully available to searches, reports, scripts and workflows. Changing the field type once data exists is restricted and risks data loss."},
+
+{d:"PLT",q:"Which statements about custom record types are correct?",
+o:["They can have their own forms, fields, tabs and permissions","They can appear as a sublist on a related record through a List/Record field","They support workflows and SuiteScript","Custom records cannot be populated by CSV import","Custom records always post to the general ledger"],a:[0,1,2],
+e:"Custom record types are first-class records — searchable, importable, scriptable, permissioned and linkable to standard records. They hold data only and never post to the ledger."},
+
+{d:"PLT",q:"Which statements about SuiteFlow are correct?",
+o:["A workflow is composed of states, transitions and actions","Trigger points include Before Record Load, Before and After Field Edit, and Before and After Submit","Actions can set field values, send email, create records and lock records","Building a workflow requires writing JavaScript","Workflows cannot be deployed without packaging them in a bundle"],a:[0,1,2],
+e:"SuiteFlow is the point-and-click automation engine. It is deliberately code-free, runs on both client and server triggers, and is deployed by setting the workflow to Released within the account."},
+
+{d:"PLT",q:"Which statements about SuiteScript script types are correct?",
+o:["User event scripts run on the server when records are loaded, submitted or saved","Client scripts run in the browser on page init, field change, and save","Map/Reduce and scheduled scripts process large volumes on a schedule","Suitelets execute only in the browser","RESTlets can only be called from inside the NetSuite user interface"],a:[0,1,2],
+e:"Suitelets are server-side scripts that build custom pages or endpoints, and RESTlets are server-side scripts exposed to external systems over REST. Knowing which tier a script runs on drives both governance limits and design choices."},
+
+{d:"PLT",q:"Which statements about CSV import are correct?",
+o:["Import types include Add, Update, Add or Update, and Delete","A multi-file import can combine a header file and a line-item file joined by a key","Import maps can be saved for reuse and scheduled to run automatically","CSV import always bypasses user event scripts and workflows","CSV import cannot populate custom fields"],a:[0,1,2],
+e:"The Import Assistant handles complex loads including sublists via multi-file imports, and saved import maps can be rerun or scheduled. Whether server SuiteScript and workflows fire is a choice you make in the import options."},
+
+{d:"PLT",q:"Which statements about moving customizations between accounts are correct?",
+o:["Customizations can be migrated with SuiteBundler or the SuiteCloud Development Framework","A sandbox refresh copies production data and customizations into the sandbox account","SDF projects can be kept in source control and deployed from a developer's machine","A sandbox shares the same login credentials and live data as production","Customizations must be rebuilt by hand in every account"],a:[0,1,2],
+e:"SuiteBundler packages customizations for distribution; SDF supports file-based, source-controlled development and deployment. Sandbox is a separate account seeded by a refresh from production."},
+
+{d:"PLT",q:"Which statements about custom forms are correct?",
+o:["Custom entry and transaction forms control field placement, labels and visibility","A preferred form can be designated per role","Forms can hide fields, show them, or make them mandatory for that form only","Creating a custom form alters the underlying database schema","Only one custom form is permitted per record type"],a:[0,1,2],
+e:"Forms are a presentation layer — many per record type, assigned by role or selected by the user, controlling what each audience sees without touching data structure. Mandatory set on a form applies only to that form."},
+
+{d:"PLT",q:"Which statements about roles are correct?",
+o:["Every role is assigned a center that determines its navigation and tabs","Custom roles are best created by copying a standard role and adjusting it","A custom role's permissions can be raised above those of the Administrator role","A user can only ever be assigned one role"],a:[0,1],
+e:"Centers (Accounting, Sales, Support, Employee and so on) define the navigation shell. Users can hold multiple roles and switch between them. No role can exceed Administrator."},
+
+{d:"PLT",q:"Which statements about OneWorld configuration are correct?",
+o:["Subsidiaries are arranged in a hierarchy beneath a single root parent subsidiary","Nexus records drive tax determination for each subsidiary","Each subsidiary requires its own separate NetSuite account","Departments, classes and locations cannot be restricted to particular subsidiaries","A subsidiary can be deleted after it has transactional history"],a:[0,1],
+e:"OneWorld models the whole enterprise in one account under a root subsidiary. Classifications can be scoped to subsidiaries, nexuses handle each jurisdiction's tax rules, and subsidiaries with history can only be inactivated, never deleted."},
+
+/* ============ DATA STRATEGY ============ */
+{d:"DST",q:"During a data migration, which records must be loaded before open transactions can be imported?",
+o:["Chart of accounts","Customers and vendors","Items","Open customer invoices","Historical general ledger detail","Bank reconciliation history"],a:[0,1,2],
+e:"Master data first — accounts, subsidiaries and classifications, then entities, then items — because every transaction references them. Open transactions and balances come afterward."},
+
+{d:"DST",q:"Which statements describe good practice for loading opening balances?",
+o:["Load open A/R and A/P as individual open invoices and bills so aging and cash application still work","Load the remaining trial balance amounts with a journal entry to an opening balance or suspense account","Load the entire trial balance as one journal entry including the A/R and A/P control totals","Load inventory quantities and values using customer payments","Enter every opening balance manually, record by record"],a:[0,1],
+e:"Detail is required where the subledger must keep working: open receivables and payables go in transaction by transaction so they can be aged, applied and dunned. Everything else can go in as a summary journal, with the suspense account clearing to zero once all pieces are loaded."},
+
+{d:"DST",q:"Which statements about the External ID field are correct?",
+o:["It stores the source system's unique key, letting repeated imports update rather than duplicate records","It allows CSV imports and integrations to reference related records without knowing NetSuite internal IDs","External IDs are generated automatically by NetSuite","External IDs must be numeric","External IDs cannot be used by web services or SuiteScript"],a:[0,1],
+e:"External ID is the migration and integration workhorse: you supply it, it must be unique per record type, and it makes imports idempotent and relationship mapping straightforward without an internal ID cross-reference table."},
+
+{d:"DST",q:"Which statements about loading opening inventory are correct?",
+o:["Opening quantities and values can be loaded with an Inventory Adjustment or an Inventory Worksheet","The Inventory Worksheet is designed for setting opening quantities and unit costs by location","Item records can be created after the first inventory transaction is loaded","The costing method is chosen on each transaction rather than on the item","Inventory is best loaded with a journal entry directly to the inventory asset account"],a:[0,1],
+e:"Inventory has to enter through an inventory transaction so that quantity and value stay in step and costing has a basis. A journal entry to the inventory asset account moves the value but leaves quantity at zero, permanently breaking the subledger-to-ledger tie."},
+
+{d:"DST",q:"Which checks belong in a post-migration validation plan?",
+o:["Reconcile the imported trial balance to the legacy system","Compare A/R and A/P aging totals to their control accounts","Verify inventory quantity and value against the legacy stock ledger","Delete the migration saved searches as soon as the import completes","Skip validation when the import finishes without error messages"],a:[0,1,2],
+e:"An import that reports no errors only proves the records were accepted, not that they are right. Reconcile the ledger, the subledger aging and the inventory valuation, and keep the reconciliation searches for the audit trail."},
+
+{d:"DST",q:"Which statements reflect sound strategy for historical data?",
+o:["Loading summary-level journals by period is a common alternative to migrating full transaction detail","How much history to migrate should be driven by reporting, audit and statutory requirements","All historical transactions must be migrated for NetSuite to function","Historical data can only ever be retained outside NetSuite","Historical periods cannot be closed once created"],a:[0,1],
+e:"History is a cost-benefit decision. Summary journals per period give comparative financial reporting at a fraction of the effort of full detail; the legacy system or an archive can be retained for the rare deep lookup."},
+
+/* ============ DATA SECURITY ============ */
+{d:"SEC",q:"Which statements about role permission levels are correct?",
+o:["The levels are View, Create, Edit and Full","Full is the only level that permits deleting records","Create includes the ability to view records of that type","Edit level allows records to be deleted","There is a separate Delete permission level"],a:[0,1,2],
+e:"The levels are cumulative: View, then Create (view plus create), then Edit (create plus edit), then Full (edit plus delete). Deletion is only ever granted by Full."},
+
+{d:"SEC",q:"Which statements about restricting the data a role can reach are correct?",
+o:["A role can be limited to specific subsidiaries in a OneWorld account","Access can be restricted by department, class or location on the role's Restrictions tab","Employee restrictions such as Own and Subordinates Only limit users to their own records and their team's","Restrictions can be bypassed by marking a saved search Public","Restrictions apply to the user interface only and not to search results"],a:[0,1,2],
+e:"Restrictions are enforced at the data layer, so they apply consistently to the UI, searches, reports, web services and scripts running with that role. Sharing a search never widens what a user can see."},
+
+{d:"SEC",q:"Which statements about two-factor authentication are correct?",
+o:["2FA is mandatory for highly privileged roles such as Administrator and Full Access","2FA can be required for additional roles by configuring the role's authentication settings","2FA removes the need for a password","2FA is configured per user rather than per role","2FA applies only to web services and token-based integrations"],a:[0,1],
+e:"NetSuite enforces 2FA on highly privileged roles and lets you extend the requirement to any other role, choosing per-session or per-login frequency. It supplements the password rather than replacing it."},
+
+{d:"SEC",q:"Which tools let an administrator audit activity in a NetSuite account?",
+o:["System Notes on a record, showing field-level changes with user and timestamp","The Login Audit Trail, showing successful and failed login attempts","A saved search on System Notes to report changes across many records","Deleted records leave no trace anywhere in the system","System Notes can be corrected by administrators when they are wrong"],a:[0,1,2],
+e:"System Notes are written automatically and cannot be edited or removed by anyone, which is precisely what makes them evidence. The Deleted Records page separately logs deletions, and the Login Audit Trail covers access attempts."},
+
+{d:"SEC",q:"Which statements about login and access controls are correct?",
+o:["IP address rules can be applied at the company level and at the role level","Password policies enforce minimum length, complexity and expiration","IP restrictions apply only to API access, not to browser logins","NetSuite cannot lock a user out after repeated failed login attempts","Single sign-on bypasses NetSuite's role permission checks"],a:[0,1],
+e:"IP rules, password policy, session timeout, lockout after failed attempts and 2FA are complementary layers. SSO changes only how identity is proven — the role's permissions and restrictions still govern everything the user can do."},
+
+{d:"SEC",q:"Which statements about segregation of duties in NetSuite are correct?",
+o:["Separating the users who enter vendor bills from those who approve payments is a core control","Approval routing combined with tightly scoped role permissions is how segregation of duties is enforced","NetSuite enforces segregation of duties automatically with no configuration","Giving every user the Administrator role simplifies segregation of duties","Segregation of duties applies only to the order-to-cash cycle"],a:[0,1],
+e:"Segregation of duties is a design outcome, not a switch. It comes from role permission levels, approval routing, restrictions and the audit trail — and it is validated by reviewing who can perform each conflicting pair of actions."},
+
+{d:"SEC",q:"Which statements about integration access are correct?",
+o:["Token-based authentication uses an integration record plus tokens scoped to a specific user and role","An integration role should carry only the permissions the integration actually needs","Integrations should authenticate with a shared Administrator login","Access tokens can never be revoked once issued","Token-based authentication bypasses the role's restrictions"],a:[0,1],
+e:"TBA ties each token to an integration record, a user and a role, so activity is attributable and revocable, and the role's permissions and restrictions apply exactly as they would in the UI. A shared Administrator login defeats all of that."}
+];
+</script>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const KEYS = "ABCDEF";
+  const COUNTS = [10, 20, 40, "All"];
+
+  const state = {
+    domains: new Set(Object.keys(DOMAINS)),
+    count: 20,
+    shuffle: true,
+    revealN: true,
+    queue: [],
+    idx: 0,
+    graded: false,
+    picked: new Set(),
+    log: []
+  };
+
+  /* ---------- helpers ---------- */
+  function shuffled(arr){
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  const sameSet = (a, b) => a.size === b.size && [...a].every(x => b.has(x));
+  const pad = n => String(n).padStart(2, "0");
+  function show(id){
+    ["#screen-setup", "#screen-quiz", "#screen-results"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  }
+
+  /* ---------- setup screen ---------- */
+  const bankByDomain = {};
+  BANK.forEach(q => { (bankByDomain[q.d] = bankByDomain[q.d] || []).push(q); });
+
+  $("#bank-size").textContent = BANK.length + " questions in bank";
+
+  function buildChips(){
+    const wrap = $("#domain-chips");
+    wrap.innerHTML = "";
+    Object.keys(DOMAINS).forEach(code => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.code = code;
+      b.setAttribute("aria-pressed", state.domains.has(code));
+      b.innerHTML = DOMAINS[code] + ' <span class="n">' + (bankByDomain[code] || []).length + "</span>";
+      b.addEventListener("click", () => {
+        if (state.domains.has(code)) state.domains.delete(code); else state.domains.add(code);
+        b.setAttribute("aria-pressed", state.domains.has(code));
+        syncSetup();
+      });
+      wrap.appendChild(b);
+    });
+
+    const cwrap = $("#count-chips");
+    cwrap.innerHTML = "";
+    COUNTS.forEach(c => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.count = c;
+      b.textContent = c === "All" ? "All available" : c + " questions";
+      b.setAttribute("aria-pressed", state.count === c);
+      b.addEventListener("click", () => {
+        state.count = c;
+        cwrap.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.count === String(c)));
+        syncSetup();
+      });
+      cwrap.appendChild(b);
+    });
+  }
+
+  function pool(){
+    return BANK.filter(q => state.domains.has(q.d));
+  }
+
+  function syncSetup(){
+    const n = pool().length;
+    const take = state.count === "All" ? n : Math.min(state.count, n);
+    $("#setup-summary").textContent = n === 0 ? "No areas selected" : take + " of " + n + " available";
+    $("#start-btn").disabled = n === 0;
+  }
+
+  $("#pick-all").addEventListener("click", () => {
+    state.domains = new Set(Object.keys(DOMAINS));
+    $("#domain-chips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "true"));
+    syncSetup();
+  });
+  $("#pick-none").addEventListener("click", () => {
+    state.domains.clear();
+    $("#domain-chips").querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+    syncSetup();
+  });
+  $("#opt-shuffle").addEventListener("change", e => { state.shuffle = e.target.checked; });
+  $("#opt-reveal-n").addEventListener("change", e => { state.revealN = e.target.checked; });
+
+  /* ---------- session ---------- */
+  function prepare(q){
+    const order = state.shuffle ? shuffled(q.o.map((_, i) => i)) : q.o.map((_, i) => i);
+    return {
+      src: q,
+      order: order,
+      opts: order.map(i => q.o[i]),
+      answers: new Set(order.map((orig, pos) => q.a.includes(orig) ? pos : -1).filter(p => p >= 0))
+    };
+  }
+
+  function start(list){
+    state.queue = list.map(prepare);
+    state.idx = 0;
+    state.log = [];
+    show("#screen-quiz");
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  }
+
+  $("#start-btn").addEventListener("click", () => {
+    const p = shuffled(pool());
+    const take = state.count === "All" ? p.length : Math.min(state.count, p.length);
+    start(p.slice(0, take));
+  });
+
+  /* ---------- question rendering ---------- */
+  function render(){
+    const q = state.queue[state.idx];
+    state.graded = false;
+    state.picked = new Set();
+
+    $("#q-domain").textContent = DOMAINS[q.src.d];
+    $("#q-selectn").textContent = state.revealN
+      ? "Select " + q.answers.size
+      : "Select all that apply";
+    $("#q-text").textContent = q.src.q;
+    $("#q-counter").textContent = pad(state.idx + 1) + " / " + pad(state.queue.length);
+    $("#track-fill").style.width = (state.idx / state.queue.length * 100) + "%";
+
+    const ul = $("#q-opts");
+    ul.className = "opts";
+    ul.innerHTML = "";
+    q.opts.forEach((text, i) => {
+      const li = document.createElement("li");
+      const lab = document.createElement("label");
+      lab.className = "opt";
+      lab.innerHTML =
+        '<span class="opt-key">' + KEYS[i] + '</span>' +
+        '<input type="checkbox" value="' + i + '"><span class="opt-box"></span>' +
+        '<span class="opt-text">' + text + '</span>';
+      const cb = lab.querySelector("input");
+      cb.addEventListener("change", () => {
+        if (state.graded){ cb.checked = state.picked.has(i); return; }
+        if (cb.checked) state.picked.add(i); else state.picked.delete(i);
+        updateHint();
+      });
+      li.appendChild(lab);
+      ul.appendChild(li);
+    });
+
+    $("#q-verdict").classList.add("hidden");
+    $("#primary-btn").textContent = "Check answer";
+    updateHint();
+  }
+
+  function updateHint(){
+    if (state.graded){
+      $("#quiz-hint").innerHTML = state.idx + 1 < state.queue.length
+        ? 'Press <span class="kbd">Enter</span> for the next question'
+        : 'Press <span class="kbd">Enter</span> to see your score';
+      return;
+    }
+    const n = state.picked.size;
+    $("#quiz-hint").textContent = n === 0
+      ? "Select every choice you believe is correct"
+      : n + (n === 1 ? " choice selected" : " choices selected");
+  }
+
+  function grade(){
+    const q = state.queue[state.idx];
+    const correct = sameSet(state.picked, q.answers);
+    state.graded = true;
+
+    $("#q-opts").className = "opts graded";
+    $("#q-opts").querySelectorAll(".opt").forEach((lab, i) => {
+      const isAnswer = q.answers.has(i);
+      const isPicked = state.picked.has(i);
+      let mark = "";
+      if (isAnswer && isPicked){ lab.classList.add("is-hit"); mark = "Correct — you selected this"; }
+      else if (isAnswer && !isPicked){ lab.classList.add("is-miss"); mark = "Correct — you missed this"; }
+      else if (!isAnswer && isPicked){ lab.classList.add("is-wrong"); mark = "Incorrect — you selected this"; }
+      if (mark){
+        const s = document.createElement("span");
+        s.className = "mark";
+        s.textContent = mark;
+        lab.querySelector(".opt-text").appendChild(s);
+      }
+    });
+
+    const v = $("#q-verdict");
+    v.classList.remove("hidden", "good", "bad");
+    v.classList.add(correct ? "good" : "bad");
+    $("#verdict-title").textContent = correct ? "Correct" : "Not quite";
+    const answerKey = [...q.answers].sort((a, b) => a - b).map(i => KEYS[i]).join(", ");
+    const yourKey = [...state.picked].sort((a, b) => a - b).map(i => KEYS[i]).join(", ") || "nothing";
+    $("#verdict-keyline").textContent = correct
+      ? "Answer: " + answerKey
+      : "Answer: " + answerKey + "   ·   You chose: " + yourKey;
+    $("#verdict-exp").textContent = q.src.e;
+
+    state.log.push({ q: q, correct: correct, picked: new Set(state.picked) });
+
+    const ok = state.log.filter(l => l.correct).length;
+    $("#tally-ok").textContent = ok;
+    $("#tally-no").textContent = state.log.length - ok;
+    $("#track-fill").style.width = ((state.idx + 1) / state.queue.length * 100) + "%";
+
+    $("#primary-btn").textContent = state.idx + 1 < state.queue.length ? "Next question" : "See results";
+    updateHint();
+    v.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function next(){
+    if (state.idx + 1 < state.queue.length){
+      state.idx++;
+      render();
+      $("#q-text").scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      results();
+    }
+  }
+
+  $("#primary-btn").addEventListener("click", () => { state.graded ? next() : grade(); });
+  $("#quit-btn").addEventListener("click", results);
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener("keydown", e => {
+    if ($("#screen-quiz").classList.contains("hidden")) return;
+    if (e.target.matches("input[type=text], textarea")) return;
+    if (e.key === "Enter"){
+      e.preventDefault();
+      state.graded ? next() : grade();
+      return;
+    }
+    const n = parseInt(e.key, 10);
+    if (!state.graded && n >= 1 && n <= 6){
+      const cb = $("#q-opts").querySelectorAll("input")[n - 1];
+      if (cb){ e.preventDefault(); cb.checked = !cb.checked; cb.dispatchEvent(new Event("change")); }
+    }
+  });
+
+  /* ---------- results ---------- */
+  function results(){
+    const total = state.log.length;
+    show("#screen-results");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    if (total === 0){
+      $("#score-pct").textContent = "—";
+      $("#score-ok").textContent = $("#score-no").textContent = $("#score-total").textContent = "0";
+      $("#score-verdict").textContent = "No questions were answered in this session.";
+      $("#domain-table").querySelector("tbody").innerHTML = "";
+      $("#review-list").innerHTML = '<p class="empty">Nothing to review.</p>';
+      $("#missed-count").textContent = "";
+      $("#retry-btn").disabled = true;
+      return;
+    }
+
+    const ok = state.log.filter(l => l.correct).length;
+    const pct = Math.round(ok / total * 100);
+    $("#score-pct").textContent = pct + "%";
+    $("#score-ok").textContent = ok;
+    $("#score-no").textContent = total - ok;
+    $("#score-total").textContent = total;
+    $("#results-stamp").textContent = total + " answered";
+
+    $("#score-verdict").textContent =
+      pct >= 85 ? "Strong across the board — you are tracking well above a comfortable pass." :
+      pct >= 70 ? "Solid working knowledge. Tighten up the weakest areas below and you are in good shape." :
+      pct >= 55 ? "The foundations are there. Focus your study on the two lowest-scoring areas below." :
+      "Worth a full pass through the study guide before drilling again — start with the areas at the bottom of the table.";
+
+    /* per-domain */
+    const agg = {};
+    state.log.forEach(l => {
+      const d = l.q.src.d;
+      agg[d] = agg[d] || { asked: 0, ok: 0 };
+      agg[d].asked++;
+      if (l.correct) agg[d].ok++;
+    });
+    const rows = Object.keys(agg)
+      .map(d => ({ d: d, asked: agg[d].asked, ok: agg[d].ok, pct: Math.round(agg[d].ok / agg[d].asked * 100) }))
+      .sort((a, b) => a.pct - b.pct || b.asked - a.asked);
+
+    const tb = $("#domain-table").querySelector("tbody");
+    tb.innerHTML = "";
+    rows.forEach(r => {
+      const tr = document.createElement("tr");
+      const colour = r.pct >= 70 ? "var(--ok)" : r.pct >= 50 ? "var(--flag)" : "var(--no)";
+      tr.innerHTML =
+        "<td>" + DOMAINS[r.d] + "</td>" +
+        '<td class="num">' + r.asked + "</td>" +
+        '<td class="num">' + r.ok + "</td>" +
+        '<td class="num" style="color:' + colour + ';font-weight:600">' + r.pct + "%</td>" +
+        '<td class="bar-cell"><span class="bar" style="width:' + Math.max(2, r.pct) + '%;background:' + colour + '"></span></td>';
+      tb.appendChild(tr);
+    });
+
+    /* review */
+    const missed = state.log.filter(l => !l.correct);
+    $("#missed-count").textContent = missed.length + (missed.length === 1 ? " question" : " questions");
+    $("#retry-btn").disabled = missed.length === 0;
+    const rl = $("#review-list");
+    rl.innerHTML = "";
+    if (missed.length === 0){
+      rl.innerHTML = '<p class="empty">Nothing missed — a clean sheet.</p>';
+    } else {
+      missed.forEach(l => {
+        const q = l.q;
+        const answerTxt = [...q.answers].sort((a, b) => a - b).map(i => KEYS[i] + ". " + q.opts[i]).join("  ·  ");
+
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML =
+          '<span class="domain-tag">' + DOMAINS[q.src.d] + "</span>" +
+          '<p class="rq"></p>' +
+          '<p class="review-line you"><span class="lbl">You</span><span class="txt"></span></p>' +
+          '<p class="review-line ans"><span class="lbl">Answer</span><span class="txt"></span></p>' +
+          '<p class="rexp"></p>';
+        div.querySelector(".rq").textContent = q.src.q;
+        const youBox = div.querySelector(".you .txt");
+        const picks = [...l.picked].sort((a, b) => a - b);
+        if (picks.length === 0){
+          const em = document.createElement("span");
+          em.className = "none";
+          em.textContent = "nothing selected";
+          youBox.appendChild(em);
+        } else {
+          picks.forEach((i, n) => {
+            if (n){
+              const sep = document.createElement("span");
+              sep.className = "sep";
+              sep.textContent = " · ";
+              youBox.appendChild(sep);
+            }
+            const sp = document.createElement("span");
+            sp.className = q.answers.has(i) ? "pick-ok" : "pick-no";
+            sp.textContent = KEYS[i] + ". " + q.opts[i];
+            youBox.appendChild(sp);
+          });
+        }
+        div.querySelector(".ans .txt").textContent = answerTxt;
+        div.querySelector(".rexp").textContent = q.src.e;
+        rl.appendChild(div);
+      });
+    }
+  }
+
+  $("#retry-btn").addEventListener("click", () => {
+    const missed = state.log.filter(l => !l.correct).map(l => l.q.src);
+    if (missed.length) start(shuffled(missed));
+  });
+  $("#new-btn").addEventListener("click", () => {
+    show("#screen-setup");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  buildChips();
+  syncSetup();
+})();
+</script>
