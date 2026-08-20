@@ -18,6 +18,23 @@ no network required.
 Grading requires the exact set of correct answers, matching how multiple-select
 certification items are scored.
 
+## Saved progress
+
+Finished sessions are stored in your browser's `localStorage`, so history survives
+reloads and closing the tab. The setup screen then shows:
+
+- Cumulative stats — sessions, questions answered, all-time accuracy, best run
+- **All-time accuracy per subject area**, sorted weakest first
+- A list of recent sessions with dates and scores
+- **Draw from** — restrict a new session to *questions you've missed before* or
+  *questions you haven't seen yet*
+- **Resume** — an unfinished session is offered back when you return
+
+Storage is per-browser and per-device: it is never uploaded or shared, and it does
+not sync between devices. **Clear history** wipes it. If a browser blocks local
+storage (private windows, hardened settings), the app says so and still scores
+normally within a run.
+
 ## Session options
 
 | Option | Choices |

@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>NetSuite ERP Consultant Test Bank</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,6 +240,40 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
 .review-item .rexp{font-size:14px; color:var(--muted); margin:9px 0 0; line-height:1.55; max-width:66ch}
 .empty{padding:26px 22px; color:var(--muted); font-size:14.5px}
 .foot{margin-top:26px; padding-top:16px; border-top:1px solid var(--rule); color:var(--muted); font-size:12.5px; line-height:1.6}
+
+/* ---- history ---- */
+.resume-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  padding:14px 18px; margin-bottom:18px; flex-wrap:wrap;
+  border-left:3px solid var(--accent);
+}
+.resume-bar .rtext{font-size:14.5px; color:var(--ink-2)}
+.resume-bar .rtext b{color:var(--ink)}
+.stat-row{display:flex; gap:30px; flex-wrap:wrap; margin-bottom:16px}
+.stat .v{
+  font-family:var(--mono); font-size:26px; font-weight:600; line-height:1.1;
+  font-variant-numeric:tabular-nums; display:block; letter-spacing:-.02em;
+}
+.stat .k{
+  font-family:var(--mono); font-size:10px; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--muted); display:block; margin-top:3px;
+}
+.runs{list-style:none; margin:0; padding:0; border-top:1px solid var(--rule-2)}
+.runs li{
+  display:flex; align-items:baseline; gap:12px; padding:8px 0;
+  border-bottom:1px solid var(--rule-2); font-size:13.5px;
+}
+.runs .when{font-family:var(--mono); font-size:11.5px; color:var(--muted); width:112px; flex:none}
+.runs .what{color:var(--ink-2); flex:1; min-width:0}
+.runs .sc{font-family:var(--mono); font-weight:600; font-variant-numeric:tabular-nums; flex:none}
+.mastery{margin-top:4px}
+.mastery td, .mastery th{padding:7px 10px 7px 0; font-size:13px}
+.mastery td:first-child{width:auto}
+.hist-note{font-size:12.5px; color:var(--muted); margin:14px 0 0; line-height:1.5}
+.saved-note{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--muted); padding:0 22px 18px; margin:-8px 0 0;
+}
 .hidden{display:none !important}
 @media (prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important}}
 @media (max-width:560px){
@@ -265,6 +300,14 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
   </header>
 
   <!-- ============ SETUP ============ -->
+  <div class="panel resume-bar hidden" id="resume-bar">
+    <span class="rtext">You left a session unfinished &mdash; <b id="resume-detail"></b></span>
+    <div class="btn-row">
+      <button class="btn-ghost btn" id="discard-btn" type="button">Discard</button>
+      <button class="btn" id="resume-btn" type="button">Resume</button>
+    </div>
+  </div>
+
   <section class="panel" id="screen-setup">
     <div class="panel-head">
       <strong style="font-size:14px">Build your session</strong>
@@ -287,10 +330,25 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
       <div class="chips" id="count-chips"></div>
     </div>
 
+    <div class="setup-section" id="source-section">
+      <h3>Draw from</h3>
+      <p class="hint">Target the questions that have given you trouble before.</p>
+      <div class="chips" id="source-chips"></div>
+    </div>
+
     <div class="setup-section">
       <h3>Options</h3>
       <label class="switch"><input type="checkbox" id="opt-shuffle" checked> Shuffle the answer choices within each question</label>
       <label class="switch" style="margin-top:9px"><input type="checkbox" id="opt-reveal-n" checked> Tell me how many answers to select</label>
+    </div>
+
+    <div class="setup-section hidden" id="history-section">
+      <h3>Your history</h3>
+      <p class="hint">Saved in this browser only &mdash; it is not shared with anyone.</p>
+      <div id="history-body"></div>
+      <div class="mini-links">
+        <button class="linkbtn" id="clear-hist" type="button">Clear history</button>
+      </div>
     </div>
 
     <div class="actions">
@@ -345,6 +403,7 @@ td.num, th.num{text-align:right; font-family:var(--mono); font-variant-numeric:t
         <span class="score-meta"><b id="score-ok">0</b> correct &middot; <b id="score-no">0</b> wrong &middot; <b id="score-total">0</b> answered</span>
       </div>
       <p class="verdict-line" id="score-verdict"></p>
+      <p class="saved-note hidden" id="saved-note"></p>
 
       <div class="panel-head" style="border-top:1px solid var(--rule)">
         <strong style="font-size:14px">By subject area</strong>
@@ -702,10 +761,71 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
   const $ = s => document.querySelector(s);
   const KEYS = "ABCDEF";
   const COUNTS = [10, 20, 40, "All"];
+  const SOURCES = [
+    { k:"all",    label:"Everything" },
+    { k:"missed", label:"Questions I've missed" },
+    { k:"unseen", label:"Not yet seen" }
+  ];
 
+  /* ---------- stable question ids ---------- */
+  function qid(text){
+    let h = 5381;
+    for (let i = 0; i < text.length; i++) h = ((h * 33) ^ text.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  BANK.forEach(q => { q.id = qid(q.q); });
+  const BY_ID = {};
+  BANK.forEach(q => { BY_ID[q.id] = q; });
+
+  /* ---------- persistence ---------- */
+  const KEY = "netsuite-test-bank.v1";
+  const MAX_RUNS = 40;
+
+  const store = (function(){
+    let usable = false;
+    try {
+      const probe = "__probe__";
+      window.localStorage.setItem(probe, "1");
+      window.localStorage.removeItem(probe);
+      usable = true;
+    } catch (e){ usable = false; }
+    return {
+      usable: usable,
+      load(){
+        if (!usable) return null;
+        try {
+          const raw = window.localStorage.getItem(KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          return (parsed && typeof parsed === "object") ? parsed : null;
+        } catch (e){ return null; }
+      },
+      save(data){
+        if (!usable) return false;
+        try { window.localStorage.setItem(KEY, JSON.stringify(data)); return true; }
+        catch (e){ return false; }
+      },
+      wipe(){
+        if (!usable) return;
+        try { window.localStorage.removeItem(KEY); } catch (e){}
+      }
+    };
+  })();
+
+  function blankDB(){ return { runs: [], q: {}, active: null }; }
+
+  let DB = store.load() || blankDB();
+  if (!Array.isArray(DB.runs)) DB.runs = [];
+  if (!DB.q || typeof DB.q !== "object") DB.q = {};
+  if (DB.active && typeof DB.active !== "object") DB.active = null;
+
+  const persist = () => store.save(DB);
+
+  /* ---------- session state ---------- */
   const state = {
     domains: new Set(Object.keys(DOMAINS)),
     count: 20,
+    source: "all",
     shuffle: true,
     revealN: true,
     queue: [],
@@ -728,13 +848,29 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
   const pad = n => String(n).padStart(2, "0");
   function show(id){
     ["#screen-setup", "#screen-quiz", "#screen-results"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+    $("#resume-bar").classList.toggle("hidden", !(id === "#screen-setup" && DB.active));
   }
+  function stat(qId){ return DB.q[qId] || [0, 0]; }
 
   /* ---------- setup screen ---------- */
   const bankByDomain = {};
   BANK.forEach(q => { (bankByDomain[q.d] = bankByDomain[q.d] || []).push(q); });
-
   $("#bank-size").textContent = BANK.length + " questions in bank";
+
+  function inSource(q){
+    const s = stat(q.id);
+    if (state.source === "missed") return s[1] > 0;
+    if (state.source === "unseen") return s[0] === 0;
+    return true;
+  }
+  function pool(){ return BANK.filter(q => state.domains.has(q.d) && inSource(q)); }
+  function sourceCount(k){
+    const prev = state.source;
+    state.source = k;
+    const n = BANK.filter(q => state.domains.has(q.d) && inSource(q)).length;
+    state.source = prev;
+    return n;
+  }
 
   function buildChips(){
     const wrap = $("#domain-chips");
@@ -770,16 +906,42 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
       });
       cwrap.appendChild(b);
     });
-  }
 
-  function pool(){
-    return BANK.filter(q => state.domains.has(q.d));
+    const swrap = $("#source-chips");
+    swrap.innerHTML = "";
+    SOURCES.forEach(src => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.dataset.src = src.k;
+      b.innerHTML = src.label + ' <span class="n" data-n="' + src.k + '"></span>';
+      b.setAttribute("aria-pressed", state.source === src.k);
+      b.addEventListener("click", () => {
+        if (b.disabled) return;
+        state.source = src.k;
+        swrap.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.src === src.k));
+        syncSetup();
+      });
+      swrap.appendChild(b);
+    });
   }
 
   function syncSetup(){
+    $("#source-chips").querySelectorAll(".chip").forEach(c => {
+      const n = sourceCount(c.dataset.src);
+      c.querySelector(".n").textContent = n;
+      const dead = n === 0 && c.dataset.src !== "all";
+      c.disabled = dead;
+      c.style.opacity = dead ? ".45" : "";
+      c.style.cursor = dead ? "not-allowed" : "";
+      if (dead && state.source === c.dataset.src){
+        state.source = "all";
+        $("#source-chips").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.src === "all"));
+      }
+    });
     const n = pool().length;
     const take = state.count === "All" ? n : Math.min(state.count, n);
-    $("#setup-summary").textContent = n === 0 ? "No areas selected" : take + " of " + n + " available";
+    $("#setup-summary").textContent = n === 0 ? "Nothing matches" : take + " of " + n + " available";
     $("#start-btn").disabled = n === 0;
   }
 
@@ -796,30 +958,168 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
   $("#opt-shuffle").addEventListener("change", e => { state.shuffle = e.target.checked; });
   $("#opt-reveal-n").addEventListener("change", e => { state.revealN = e.target.checked; });
 
-  /* ---------- session ---------- */
-  function prepare(q){
-    const order = state.shuffle ? shuffled(q.o.map((_, i) => i)) : q.o.map((_, i) => i);
+  /* ---------- history panel ---------- */
+  function fmtDate(t){
+    const d = new Date(t);
+    return d.toLocaleDateString(undefined, { month:"short", day:"numeric" }) + " " +
+           d.toLocaleTimeString(undefined, { hour:"numeric", minute:"2-digit" });
+  }
+
+  function renderHistory(){
+    const sec = $("#history-section");
+    if (!store.usable){
+      sec.classList.remove("hidden");
+      $("#history-body").innerHTML =
+        '<p class="hist-note">This browser is blocking local storage, so results can\'t be kept between sessions. ' +
+        'Your score still tallies normally within a run.</p>';
+      $("#clear-hist").classList.add("hidden");
+      return;
+    }
+    if (DB.runs.length === 0){
+      sec.classList.remove("hidden");
+      $("#history-body").innerHTML =
+        '<p class="hist-note">No finished sessions yet. Once you complete one, your results are saved here ' +
+        'so you can track progress and re-drill the questions you missed.</p>';
+      $("#clear-hist").classList.add("hidden");
+      return;
+    }
+    sec.classList.remove("hidden");
+    $("#clear-hist").classList.remove("hidden");
+
+    const runs = DB.runs;
+    const totQ = runs.reduce((a, r) => a + r.n, 0);
+    const totOk = runs.reduce((a, r) => a + r.ok, 0);
+    const allPct = totQ ? Math.round(totOk / totQ * 100) : 0;
+    const best = runs.reduce((m, r) => Math.max(m, r.n ? Math.round(r.ok / r.n * 100) : 0), 0);
+
+    const agg = {};
+    runs.forEach(r => {
+      Object.keys(r.dom || {}).forEach(d => {
+        agg[d] = agg[d] || [0, 0];
+        agg[d][0] += r.dom[d][0];
+        agg[d][1] += r.dom[d][1];
+      });
+    });
+    const rows = Object.keys(agg)
+      .map(d => ({ d:d, asked:agg[d][0], ok:agg[d][1], pct:Math.round(agg[d][1] / agg[d][0] * 100) }))
+      .sort((a, b) => a.pct - b.pct || b.asked - a.asked);
+
+    const html = [];
+    html.push('<div class="stat-row">' +
+      '<span class="stat"><span class="v">' + runs.length + '</span><span class="k">Sessions</span></span>' +
+      '<span class="stat"><span class="v">' + totQ + '</span><span class="k">Answered</span></span>' +
+      '<span class="stat"><span class="v">' + allPct + '%</span><span class="k">All-time</span></span>' +
+      '<span class="stat"><span class="v">' + best + '%</span><span class="k">Best run</span></span>' +
+    '</div>');
+
+    html.push('<div class="tbl-scroll"><table class="mastery"><thead><tr>' +
+      '<th>Subject area</th><th class="num">Asked</th><th class="num">Score</th><th class="bar-cell"></th>' +
+      '</tr></thead><tbody>');
+    rows.forEach(r => {
+      const colour = r.pct >= 70 ? "var(--ok)" : r.pct >= 50 ? "var(--flag)" : "var(--no)";
+      html.push("<tr><td>" + DOMAINS[r.d] + '</td><td class="num">' + r.asked + "</td>" +
+        '<td class="num" style="color:' + colour + ';font-weight:600">' + r.pct + "%</td>" +
+        '<td class="bar-cell"><span class="bar" style="width:' + Math.max(2, r.pct) + '%;background:' + colour + '"></span></td></tr>');
+    });
+    html.push("</tbody></table></div>");
+
+    html.push('<p class="eyebrow" style="margin:18px 0 6px">Recent sessions</p><ul class="runs">');
+    runs.slice(-8).reverse().forEach(r => {
+      const pct = r.n ? Math.round(r.ok / r.n * 100) : 0;
+      const colour = pct >= 70 ? "var(--ok)" : pct >= 50 ? "var(--flag)" : "var(--no)";
+      const areas = Object.keys(r.dom || {}).length;
+      html.push("<li>" +
+        '<span class="when">' + fmtDate(r.t) + "</span>" +
+        '<span class="what">' + r.ok + " of " + r.n + " &middot; " + areas + (areas === 1 ? " area" : " areas") + "</span>" +
+        '<span class="sc" style="color:' + colour + '">' + pct + "%</span>" +
+      "</li>");
+    });
+    html.push("</ul>");
+    $("#history-body").innerHTML = html.join("");
+  }
+
+  $("#clear-hist").addEventListener("click", () => {
+    if (!window.confirm("Delete all saved sessions and question statistics from this browser?")) return;
+    DB = blankDB();
+    store.wipe();
+    renderHistory();
+    syncSetup();
+    show("#screen-setup");
+  });
+
+  /* ---------- session lifecycle ---------- */
+  function prepare(q, order){
+    const ord = order || (state.shuffle ? shuffled(q.o.map((_, i) => i)) : q.o.map((_, i) => i));
     return {
       src: q,
-      order: order,
-      opts: order.map(i => q.o[i]),
-      answers: new Set(order.map((orig, pos) => q.a.includes(orig) ? pos : -1).filter(p => p >= 0))
+      order: ord,
+      opts: ord.map(i => q.o[i]),
+      answers: new Set(ord.map((orig, pos) => q.a.includes(orig) ? pos : -1).filter(p => p >= 0))
     };
   }
 
-  function start(list){
-    state.queue = list.map(prepare);
+  function saveActive(){
+    DB.active = {
+      revealN: state.revealN,
+      idx: state.idx,
+      queue: state.queue.map(item => ({ id: item.src.id, order: item.order })),
+      log: state.log.map(l => ({ correct: l.correct, picked: [...l.picked] }))
+    };
+    persist();
+  }
+
+  function clearActive(){
+    DB.active = null;
+    persist();
+  }
+
+  function start(list, orders){
+    state.queue = list.map((q, i) => prepare(q, orders ? orders[i] : null));
     state.idx = 0;
     state.log = [];
     show("#screen-quiz");
     render();
-    window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+    window.scrollTo({ top: 0 });
   }
 
   $("#start-btn").addEventListener("click", () => {
     const p = shuffled(pool());
     const take = state.count === "All" ? p.length : Math.min(state.count, p.length);
     start(p.slice(0, take));
+  });
+
+  /* ---------- resume ---------- */
+  function showResumeBar(){
+    const a = DB.active;
+    const bar = $("#resume-bar");
+    if (!a || !Array.isArray(a.queue) || !a.queue.length){ bar.classList.add("hidden"); return; }
+    $("#resume-detail").textContent = "question " + (a.idx + 1) + " of " + a.queue.length;
+    bar.classList.remove("hidden");
+  }
+
+  $("#resume-btn").addEventListener("click", () => {
+    const a = DB.active;
+    if (!a) return;
+    const items = a.queue.map(e => ({ q: BY_ID[e.id], order: e.order })).filter(e => e.q);
+    if (!items.length){ clearActive(); showResumeBar(); return; }
+    state.revealN = !!a.revealN;
+    $("#opt-reveal-n").checked = state.revealN;
+    state.queue = items.map(e => prepare(e.q, e.order));
+    state.idx = Math.min(a.idx || 0, state.queue.length - 1);
+    state.log = (a.log || []).slice(0, state.idx).map((l, i) => ({
+      q: state.queue[i],
+      correct: !!l.correct,
+      picked: new Set(l.picked || [])
+    }));
+    show("#screen-quiz");
+    render();
+    window.scrollTo({ top: 0 });
+  });
+
+  $("#discard-btn").addEventListener("click", () => {
+    clearActive();
+    showResumeBar();
+    $("#resume-bar").classList.add("hidden");
   });
 
   /* ---------- question rendering ---------- */
@@ -829,12 +1129,14 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     state.picked = new Set();
 
     $("#q-domain").textContent = DOMAINS[q.src.d];
-    $("#q-selectn").textContent = state.revealN
-      ? "Select " + q.answers.size
-      : "Select all that apply";
+    $("#q-selectn").textContent = state.revealN ? "Select " + q.answers.size : "Select all that apply";
     $("#q-text").textContent = q.src.q;
     $("#q-counter").textContent = pad(state.idx + 1) + " / " + pad(state.queue.length);
     $("#track-fill").style.width = (state.idx / state.queue.length * 100) + "%";
+
+    const ok = state.log.filter(l => l.correct).length;
+    $("#tally-ok").textContent = ok;
+    $("#tally-no").textContent = state.log.length - ok;
 
     const ul = $("#q-opts");
     ul.className = "opts";
@@ -846,7 +1148,8 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
       lab.innerHTML =
         '<span class="opt-key">' + KEYS[i] + '</span>' +
         '<input type="checkbox" value="' + i + '"><span class="opt-box"></span>' +
-        '<span class="opt-text">' + text + '</span>';
+        '<span class="opt-text"></span>';
+      lab.querySelector(".opt-text").textContent = text;
       const cb = lab.querySelector("input");
       cb.addEventListener("change", () => {
         if (state.graded){ cb.checked = state.picked.has(i); return; }
@@ -860,6 +1163,7 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     $("#q-verdict").classList.add("hidden");
     $("#primary-btn").textContent = "Check answer";
     updateHint();
+    saveActive();
   }
 
   function updateHint(){
@@ -909,6 +1213,12 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
 
     state.log.push({ q: q, correct: correct, picked: new Set(state.picked) });
 
+    const rec = DB.q[q.src.id] || [0, 0];
+    rec[0] += 1;
+    if (!correct) rec[1] += 1;
+    DB.q[q.src.id] = rec;
+    persist();
+
     const ok = state.log.filter(l => l.correct).length;
     $("#tally-ok").textContent = ok;
     $("#tally-no").textContent = state.log.length - ok;
@@ -951,6 +1261,7 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
   /* ---------- results ---------- */
   function results(){
     const total = state.log.length;
+    clearActive();
     show("#screen-results");
     window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -958,10 +1269,12 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
       $("#score-pct").textContent = "—";
       $("#score-ok").textContent = $("#score-no").textContent = $("#score-total").textContent = "0";
       $("#score-verdict").textContent = "No questions were answered in this session.";
+      $("#saved-note").classList.add("hidden");
       $("#domain-table").querySelector("tbody").innerHTML = "";
       $("#review-list").innerHTML = '<p class="empty">Nothing to review.</p>';
       $("#missed-count").textContent = "";
       $("#retry-btn").disabled = true;
+      renderHistory();
       return;
     }
 
@@ -979,16 +1292,42 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
       pct >= 55 ? "The foundations are there. Focus your study on the two lowest-scoring areas below." :
       "Worth a full pass through the study guide before drilling again — start with the areas at the bottom of the table.";
 
-    /* per-domain */
+    /* per-domain for this run */
     const agg = {};
     state.log.forEach(l => {
       const d = l.q.src.d;
-      agg[d] = agg[d] || { asked: 0, ok: 0 };
+      agg[d] = agg[d] || { asked:0, ok:0 };
       agg[d].asked++;
       if (l.correct) agg[d].ok++;
     });
+
+    /* record the run */
+    const dom = {};
+    Object.keys(agg).forEach(d => { dom[d] = [agg[d].asked, agg[d].ok]; });
+    const priorQ = DB.runs.reduce((a, r) => a + r.n, 0);
+    const priorOk = DB.runs.reduce((a, r) => a + r.ok, 0);
+    DB.runs.push({
+      t: Date.now(), n: total, ok: ok, dom: dom,
+      missed: state.log.filter(l => !l.correct).map(l => l.q.src.id)
+    });
+    if (DB.runs.length > MAX_RUNS) DB.runs = DB.runs.slice(-MAX_RUNS);
+    const saved = persist();
+
+    const note = $("#saved-note");
+    if (!store.usable || !saved){
+      note.textContent = "Not saved — this browser is blocking local storage";
+      note.classList.remove("hidden");
+    } else {
+      const priorPct = priorQ ? Math.round(priorOk / priorQ * 100) : null;
+      const nowPct = Math.round((priorOk + ok) / (priorQ + total) * 100);
+      note.textContent = priorPct === null
+        ? "Saved to your history · session 1"
+        : "Saved to your history · session " + DB.runs.length + " · all-time " + nowPct + "% (was " + priorPct + "%)";
+      note.classList.remove("hidden");
+    }
+
     const rows = Object.keys(agg)
-      .map(d => ({ d: d, asked: agg[d].asked, ok: agg[d].ok, pct: Math.round(agg[d].ok / agg[d].asked * 100) }))
+      .map(d => ({ d:d, asked:agg[d].asked, ok:agg[d].ok, pct:Math.round(agg[d].ok / agg[d].asked * 100) }))
       .sort((a, b) => a.pct - b.pct || b.asked - a.asked);
 
     const tb = $("#domain-table").querySelector("tbody");
@@ -1016,8 +1355,6 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
     } else {
       missed.forEach(l => {
         const q = l.q;
-        const answerTxt = [...q.answers].sort((a, b) => a - b).map(i => KEYS[i] + ". " + q.opts[i]).join("  ·  ");
-
         const div = document.createElement("div");
         div.className = "review-item";
         div.innerHTML =
@@ -1048,11 +1385,14 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
             youBox.appendChild(sp);
           });
         }
-        div.querySelector(".ans .txt").textContent = answerTxt;
+        div.querySelector(".ans .txt").textContent =
+          [...q.answers].sort((a, b) => a - b).map(i => KEYS[i] + ". " + q.opts[i]).join("  ·  ");
         div.querySelector(".rexp").textContent = q.src.e;
         rl.appendChild(div);
       });
     }
+    renderHistory();
+    syncSetup();
   }
 
   $("#retry-btn").addEventListener("click", () => {
@@ -1061,10 +1401,13 @@ e:"TBA ties each token to an integration record, a user and a role, so activity 
   });
   $("#new-btn").addEventListener("click", () => {
     show("#screen-setup");
+    showResumeBar();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   buildChips();
   syncSetup();
+  renderHistory();
+  showResumeBar();
 })();
 </script>
